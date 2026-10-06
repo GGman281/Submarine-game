@@ -14,6 +14,8 @@ int main()
 {
     Menu main_menu_instance;
     main_menu_instance.welcome();
+    main_menu_instance.get_answer();
+    cout << "\nAnswer: " << main_menu_instance.get_choice();
     /* int test;
     cin >> test;
     main_menu_instance.set_choice(test);

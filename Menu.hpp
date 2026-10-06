@@ -12,11 +12,12 @@ using std::vector;
 class Menu
 {
     private:
-        int choice;
+        string choice;
     public:
-        void set_choice(int choice_number);
+        void set_choice(string user_choice);
         void prompt_menu_choice();
         void welcome();
         void choice_error();
-        int get_choice();
+        void get_answer();
+        string get_choice();
 };

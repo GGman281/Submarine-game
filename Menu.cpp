@@ -2,9 +2,14 @@
 #include "Global.hpp"
 
 
-void Menu::set_choice(int choice_number)
+void Menu::set_choice(string user_choice)
 {
-    choice = choice_number;
+    if(user_choice.length() == 0)
+    {
+        choice_error();
+        return;
+    }
+    choice = user_choice;
 };
 void Menu::welcome()
 {
@@ -18,11 +23,18 @@ void Menu::prompt_menu_choice()
 };
 void Menu::choice_error()
 {
-    
+    cout << "Choice error!";
 };
-int Menu::get_choice()
+void Menu::get_answer()
+{
+    cout << "\nYour choice: ";
+    string temp_str;
+    cin >> temp_str;
+    set_choice(temp_str);
+};
+string Menu::get_choice()
 {
     return choice; 
-}
+};
 
 
