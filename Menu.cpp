@@ -1,25 +1,28 @@
 #include "Menu.hpp"
+#include "Global.hpp"
 
-class Menu
+
+void Menu::set_choice(int choice_number)
 {
-    private:
-        int choice;
-    public:
-        void set_choice(int choice_number)
-        {
-            choice = choice_number;
-        };
-        void prompt_choice()
-        {
-        
-        };
-        void choice_error()
-        {
-            
-        };
-        int get_choice()
-        {
-           return choice; 
-        }
+    choice = choice_number;
 };
+void Menu::welcome()
+{
+    cout << "Welcome to submarine game\n";
+    prompt_menu_choice();
+}
+void Menu::prompt_menu_choice()
+{
+    const vector<string> choices = {"New game", "Load", "Settings", "Quit"};
+    display_options_horizontal(choices);    
+};
+void Menu::choice_error()
+{
+    
+};
+int Menu::get_choice()
+{
+    return choice; 
+}
+
 
