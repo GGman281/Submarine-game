@@ -1,14 +1,9 @@
 #include "Game.hpp"
+#include "Global.hpp"
 
-class Game
+void Game::Welcome()
 {
-    private:
-        string current_choice;
-    public:
-        void Welcome()
-        {
-            cout << "Welcome to the submarine game. Would you like a tutorial?\n";
-            const string choices_text[2] = {"Yes", "No"};
-            
-        }   
-};
+    cout << "Welcome to the submarine game. Would you like a tutorial?\n";
+    const string choices_text[2] = {"Yes", "No"};
+    display_options_horizontal(choices_text);
+}   

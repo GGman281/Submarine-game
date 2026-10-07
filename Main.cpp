@@ -1,7 +1,7 @@
 #include<iostream>
 
 #include "Menu.hpp"
-
+#include "Game.hpp"
 
 using std::cout;
 using std::cin;
@@ -15,7 +15,15 @@ int main()
     Menu main_menu_instance;
     main_menu_instance.welcome();
     main_menu_instance.get_answer();
-    cout << "\nAnswer: " << main_menu_instance.get_choice();
+    if(main_menu_instance.get_choice() != "1")
+    {
+        return 1;
+    };
+    
+    Game game_instance;
+    game_instance.Welcome();
+    
+    
     /* int test;
     cin >> test;
     main_menu_instance.set_choice(test);
