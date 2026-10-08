@@ -15,5 +15,8 @@ class Game
         void Welcome();
         void set_choice(string choice);
         void choice_error();
+        void prompt_choice();
+        void tutorial_options(string answer);
+        void play();
         string get_choice();
 };
