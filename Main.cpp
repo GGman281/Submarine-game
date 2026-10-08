@@ -2,6 +2,7 @@
 
 #include "Menu.hpp"
 #include "Game.hpp"
+#include "Global.hpp"
 
 using std::cout;
 using std::cin;
@@ -22,11 +23,14 @@ int main()
     //Todo: more menu code
     main_menu_instance.~Menu();
     
+    clear();
     
     Game game_instance;
     game_instance.Welcome();
     game_instance.prompt_choice();
     game_instance.tutorial_options(game_instance.get_choice());
+    
+    
     
     /* 
     int test;

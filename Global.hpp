@@ -97,3 +97,16 @@ void display_options_vertical(const string (&options)[options_length])
         cout << i+1 << ") " << options[i] << "\n";
     }
 }
+
+void clear();
+
+
+
+
+
+
+
+
+
+
+
