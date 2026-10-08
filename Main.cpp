@@ -19,6 +19,9 @@ int main()
     {
         return 1;
     };
+    //Todo: more menu code
+    main_menu_instance.~Menu();
+    
     
     Game game_instance;
     game_instance.Welcome();

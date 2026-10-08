@@ -1,5 +1,4 @@
 #include "Menu.hpp"
-#include "Global.hpp"
 
 
 void Menu::set_choice(string user_choice)
@@ -21,10 +20,6 @@ void Menu::prompt_menu_choice()
     const vector<string> choices = {"New game", "Load", "Settings", "Quit"};
     display_options_horizontal(choices);    
 };
-void Menu::choice_error()
-{
-    cout << "Choice error!";
-};
 void Menu::get_answer()
 {
     cout << "\nYour choice: ";
@@ -37,4 +32,5 @@ string Menu::get_choice()
     return choice; 
 };
 
+Menu::~Menu(){};
 

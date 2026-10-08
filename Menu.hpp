@@ -2,6 +2,7 @@
 #include<iostream>
 #include<vector>
 #include<string>
+#include "Global.hpp"
 
 using std::cout;
 using std::cin;
@@ -19,4 +20,5 @@ class Menu
         void choice_error();
         void get_answer();
         string get_choice();
+        ~Menu();
 };

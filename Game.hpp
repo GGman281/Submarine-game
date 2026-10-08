@@ -1,6 +1,7 @@
 #pragma once
 #include<iostream>
 #include<string>
+#include "Global.hpp"
 
 using std::cout;
 using std::cin;

@@ -1,5 +1,4 @@
 #include "Game.hpp"
-#include "Global.hpp"
 
 void Game::Welcome()
 {
