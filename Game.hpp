@@ -13,4 +13,7 @@ class Game
         string current_choice = "";
     public:
         void Welcome();
+        void set_choice(string choice);
+        void choice_error();
+        string get_choice();
 };
