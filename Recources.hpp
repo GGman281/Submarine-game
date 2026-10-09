@@ -1,6 +1,6 @@
 #pragma once
 #include<iostream>
-#include<vector>
+#include<cmath>
 #include<string>
 
 using std::cout;
@@ -11,13 +11,14 @@ using std::vector;
 class Recource
 {
     private:
-        unsigned int hp = 0;
-        unsigned int toughness = 1;
+        float hp = 0;
+        float toughness = 1;
         string id = "";
         string name = "";
     public:
-        void damage_recource(int damage);
+        void damage_recource(float damage);
         void recource_destroyed();
-        int get_hp();
-        int get_toughness();
+        float get_hp();
+        float get_toughness();
+        ~Recource();
 };
