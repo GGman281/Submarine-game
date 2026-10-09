@@ -2,6 +2,8 @@
 #include<iostream>
 #include<cmath>
 #include<string>
+#include "Items.hpp"
+#include "Player.hpp"
 
 using std::cout;
 using std::cin;

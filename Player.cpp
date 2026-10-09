@@ -1,6 +1,4 @@
 #include "Player.hpp"
-#include "Recources.hpp"
-#include "Items.hpp"
 
 
 void Player::set_item(Item item)

@@ -2,6 +2,8 @@
 #include<iostream>
 #include<vector>
 #include<string>
+#include "Items.hpp"
+
 
 using std::cout;
 using std::cin;
