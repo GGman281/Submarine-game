@@ -11,8 +11,8 @@ using std::vector;
 class Player
 {
     private:
-        vector<int> recources;
+        vector<Item> items;
     public:
-        void set_recource(int recource);
-        void get_recource(int recource);
+        void set_item(Item item);
+        void get_item_at(int id);
 };

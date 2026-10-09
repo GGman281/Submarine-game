@@ -1,4 +1,6 @@
 #include "Recources.hpp"
+#include "Player.hpp"
+#include "Items.hpp"
 
 void Recource::damage_recource(float damage)
 {
@@ -12,7 +14,7 @@ void Recource::damage_recource(float damage)
 }
 void Recource::recource_destroyed()
 {
-    Recource::~Recource();
+    this->~Recource();
 }
 float Recource::get_hp()
 {

@@ -11,6 +11,8 @@ using std::vector;
 class Recource
 {
     private:
+        Player player;
+        Item item;
         float hp = 0;
         float toughness = 1;
         string id = "";

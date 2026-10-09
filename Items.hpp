@@ -1,0 +1,23 @@
+#pragma once
+#include<iostream>
+#include<cmath>
+#include<string>
+
+using std::cout;
+using std::cin;
+using std::string;
+using std::vector;
+
+class Item
+{
+    private:
+        int amount = 0;
+        string id = "";
+        string name = "";
+    public:
+        void set_amount(int amount);
+        string get_id();
+        int get_amount();
+        
+        ~Item();
+};
