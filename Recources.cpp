@@ -40,7 +40,7 @@ Recource::Recource(string _id, string _name, float _hp, float _toughness, Item _
     }
     else
     {
-        drop_max = 3;
+        drop_max = drop_min + 3;
     }
 }
 float Recource::get_hp()
