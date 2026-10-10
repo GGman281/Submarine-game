@@ -15,6 +15,7 @@ class Item
         string id = "";
         string name = "";
     public:
+        Item(string _id, string _name, int am);
         void set_amount(int amount);
         string get_id();
         int get_amount();

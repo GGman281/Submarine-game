@@ -1,5 +1,12 @@
 #include "Items.hpp"
 
+
+Item::Item(string _id, string _name, int am)
+{
+    amount = am;
+    id = _id;
+    name = _name;
+}
 int Item::get_amount()
 {
     return amount;

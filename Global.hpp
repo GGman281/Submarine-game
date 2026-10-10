@@ -2,17 +2,31 @@
 #include<iostream>
 #include<vector>
 #include<string>
+#include "Items.hpp"
 
 using std::cout;
 using std::vector;
 using std::string;
 
+
+const vector<Item> item_patterns = 
+{
+    Item("rock", "Rock", 0),
+    Item("ore_iron", "Iron", 0),
+    Item("ore_copper", "Copper", 0),
+    Item("coal", "Coal", 0)
+};
+
+
+
+
+
+
+// vectors
 void display_options_horizontal(vector<string> options = {}, vector<string> non_standard_characters = {});
 void display_options_vertical(vector<string> options = {}, vector<string> non_standard_characters = {});
 
-
-//both arrays
-
+//two arrays
 template<size_t options_length, size_t non_standard_characters_length>
 void display_options_horizontal(const string (&options)[options_length], const string (&non_standard_characters)[non_standard_characters_length])
 {
