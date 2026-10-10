@@ -14,6 +14,35 @@ void Recource::recource_destroyed()
 {
     this->~Recource();
 }
+void Recource::set_drop(Item drop)
+{
+    item = drop;
+}
+Recource::Recource(string _id, string _name, float _hp, float _toughness, Item _item, int min, int max) : item(_item)
+{
+    id = _id;
+    name = _name;
+    hp = _hp;
+    toughness = _toughness;
+    item = _item;
+    if(min != -1)
+    {
+        drop_min = min;
+    }
+    else
+    {
+        drop_min = 1;
+    }
+    
+    if(max != -1)
+    {
+        drop_max = max;
+    }
+    else
+    {
+        drop_max = 3;
+    }
+}
 float Recource::get_hp()
 {
     return hp;

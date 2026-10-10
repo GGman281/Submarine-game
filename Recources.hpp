@@ -19,10 +19,15 @@ class Recource
         float toughness = 1;
         string id = "";
         string name = "";
+        int drop_max = 0;
+        int drop_min = 0;
     public:
+        Recource(string _id, string _name, float _hp, float _toughness, Item _item, int min = -1, int max = -1);
         void damage_recource(float damage);
         void recource_destroyed();
+        void set_drop(Item drop);
         float get_hp();
         float get_toughness();
+        
         ~Recource();
 };
