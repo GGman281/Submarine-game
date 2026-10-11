@@ -2,6 +2,7 @@
 #include<iostream>
 #include<cmath>
 #include<string>
+#include<cstdlib>
 #include "Items.hpp"
 #include "Player.hpp"
 
@@ -13,7 +14,7 @@ using std::vector;
 class Recource
 {
     private:
-        Player player;
+        Player* player;
         Item item;
         float hp = 0;
         float toughness = 1;
@@ -26,6 +27,7 @@ class Recource
         void damage_recource(float damage);
         void recource_destroyed();
         void set_drop(Item drop);
+        void set_player(Player* _player);
         float get_hp();
         float get_toughness();
         

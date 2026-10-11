@@ -1,5 +1,5 @@
 #include "Game.hpp"
-#include "Global.hpp"
+
 
 void Game::Welcome()
 {
@@ -40,6 +40,7 @@ void Game::tutorial_options(string answer)
     else if (answer == "1")
     {
         cout << "Tutorial placeholder";
+        play();
         //TODO
     }
     else
@@ -50,8 +51,18 @@ void Game::tutorial_options(string answer)
 }
 void Game::play()
 {
-    cout << "Game placeholder\n";
+    cout << "Loading...";
+    current_recource = recource_patterns[rand() * recource_patterns.size()];
+    current_recource.set_player(&player);
+    
+    
+    //cout << "Game placeholder\n";
 }
+Game::Game() : current_recource(recource_patterns[0])
+{
+    
+}
+
 string Game::get_choice()
 {
     return current_choice;

@@ -21,9 +21,9 @@ const vector<Item> item_patterns =
 const vector<Recource> recource_patterns = 
 { // Recource(string _id, string _name, float _hp, float _toughness, Item _item, int min = -1, int max = -1);
     Recource("stone", "Stone vein", 10, 1, item_patterns[0], 1, 5),
-    Recource("iron", "Iron vein", 15, 1.2, item_patterns[0], 1, 4),
-    Recource("copper", "Copper vein", 20, 2, item_patterns[0], 1, 3),
-    Recource("coal", "Coal vein", 10, 1.5, item_patterns[0], 1, 3)
+    Recource("iron", "Iron vein", 15, 1.2, item_patterns[1], 1, 4),
+    Recource("copper", "Copper vein", 20, 2, item_patterns[2], 1, 3),
+    Recource("coal", "Coal vein", 10, 1.5, item_patterns[3], 1, 3)
 };
 
 

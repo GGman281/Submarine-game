@@ -1,5 +1,6 @@
 #include "Recources.hpp"
 
+
 void Recource::damage_recource(float damage)
 {
     if(hp < abs(damage))
@@ -12,7 +13,13 @@ void Recource::damage_recource(float damage)
 }
 void Recource::recource_destroyed()
 {
+    item.set_amount(rand() * drop_max + drop_min);
+    player->set_item(item);
     this->~Recource();
+}
+void Recource::set_player(Player* _player)
+{
+    player = _player;
 }
 void Recource::set_drop(Item drop)
 {
