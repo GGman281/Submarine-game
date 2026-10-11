@@ -57,15 +57,16 @@ void Game::play()
     cout << "Select your action:";
     const string options[] = {"Mine", "Wait"};
     display_options_horizontal(options);
-    delete options;
     prompt_choice();
     if(get_choice() == "1")
     {
         cout << "Mine";
+        mine();
     }
     else if(get_choice() == "2")
     {
-        cout << "Wait";
+        cout << "Wait (1 tick)";
+        wait(1);
     }
     
     //cout << "Game placeholder\n";
@@ -74,21 +75,21 @@ void Game::mine()
 {
     
 }
-void Game::wait()
+void Game::wait(int time_tick)
 {
-    
+    add_tick(time_tick);
 }
-void Game::add_tick()
+void Game::add_tick(int amount)
 {
-    
+    tick += amount;
 }
-void Game::get_tick()
+int Game::get_tick()
 {
-    
+    return tick;
 }
-void Game::get_cycle()
+int Game::get_cycle()
 {
-    
+    return cycle;
 }
 Game::Game() : current_recource(recource_patterns[0])
 {

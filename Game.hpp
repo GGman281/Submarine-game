@@ -25,12 +25,12 @@ class Game
         void choice_error();
         void prompt_choice();
         void tutorial_options(string answer);
-        void add_tick();
-        void get_tick();
-        void get_cycle();
+        void add_tick(int amount);
+        int get_tick();
+        int get_cycle();
         void play();
         void mine();
-        void wait();
+        void wait(int time_tick);
         Game();
         string get_choice();
 };
