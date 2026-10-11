@@ -34,14 +34,13 @@ void Game::tutorial_options(string answer)
     if(answer == "2")
     {
         cout << "Proceeding...\n";
-        play();
         return;
     }
     else if (answer == "1")
     {
         cout << "Tutorial placeholder";
-        play();
         //TODO
+        return;
     }
     else
     {
@@ -51,12 +50,45 @@ void Game::tutorial_options(string answer)
 }
 void Game::play()
 {
-    cout << "Loading...";
+    cout << "Loading... \n";
     current_recource = recource_patterns[rand() * recource_patterns.size()];
     current_recource.set_player(&player);
-    
+    cout << "Done!\n";
+    cout << "Select your action:";
+    const string options[] = {"Mine", "Wait"};
+    display_options_horizontal(options);
+    delete options;
+    prompt_choice();
+    if(get_choice() == "1")
+    {
+        cout << "Mine";
+    }
+    else if(get_choice() == "2")
+    {
+        cout << "Wait";
+    }
     
     //cout << "Game placeholder\n";
+}
+void Game::mine()
+{
+    
+}
+void Game::wait()
+{
+    
+}
+void Game::add_tick()
+{
+    
+}
+void Game::get_tick()
+{
+    
+}
+void Game::get_cycle()
+{
+    
 }
 Game::Game() : current_recource(recource_patterns[0])
 {

@@ -29,7 +29,7 @@ int main()
     game_instance.Welcome();
     game_instance.prompt_choice();
     game_instance.tutorial_options(game_instance.get_choice());
-    
+    game_instance.play();
     
     
     /* 
