@@ -54,9 +54,13 @@ void Game::play()
     current_recource = recource_patterns[rand() % recource_patterns.size()];
     current_recource.set_player(&player);
     cout << "Done!\n";
-    cout << "Select your action:";
+    
+    
+    clear();
+    cout << "Select your action: \n";
     const string options[] = {"Mine", "Wait"};
     display_options_horizontal(options);
+    cout << "\n";
     prompt_choice();
     if(get_choice() == "1")
     {
@@ -69,6 +73,7 @@ void Game::play()
         cout << "Wait (1 tick)";
         wait(1);
     }
+    
     
     //cout << "Game placeholder\n";
 }
