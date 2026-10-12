@@ -51,7 +51,7 @@ void Game::tutorial_options(string answer)
 void Game::play()
 {
     cout << "Loading... \n";
-    current_recource = recource_patterns[rand() * recource_patterns.size()];
+    current_recource = recource_patterns[rand() % recource_patterns.size()];
     current_recource.set_player(&player);
     cout << "Done!\n";
     cout << "Select your action:";
@@ -62,6 +62,7 @@ void Game::play()
     {
         cout << "Mine";
         mine();
+        wait(1);
     }
     else if(get_choice() == "2")
     {
@@ -74,22 +75,27 @@ void Game::play()
 void Game::mine()
 {
     
+    show_time();
 }
 void Game::wait(int time_tick)
 {
     add_tick(time_tick);
+    show_time();
 }
 void Game::add_tick(int amount)
 {
     tick += amount;
+    if(tick >= ticks_per_cycle)
+    {
+        tick -= ticks_per_cycle;
+        cycle++;
+    }
+    show_time();
 }
-int Game::get_tick()
+void Game::show_time()
 {
-    return tick;
-}
-int Game::get_cycle()
-{
-    return cycle;
+    cout << "Current tick: " << tick << "/" << ticks_per_cycle << "\n";
+    cout << "Current cycle: " << cycle << "\n";
 }
 Game::Game() : current_recource(recource_patterns[0])
 {

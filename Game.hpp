@@ -19,6 +19,7 @@ class Game
         Player player;
         int tick = 0;
         int cycle = 0;
+        const int ticks_per_cycle = 20;
     public:
         void Welcome();
         void set_choice(string choice);
@@ -26,8 +27,7 @@ class Game
         void prompt_choice();
         void tutorial_options(string answer);
         void add_tick(int amount);
-        int get_tick();
-        int get_cycle();
+        void show_time();
         void play();
         void mine();
         void wait(int time_tick);
