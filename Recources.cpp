@@ -58,5 +58,9 @@ float Recource::get_toughness()
 {
     return toughness;
 }
+string Recource::get_name()
+{
+    return name;
+}
 Recource::~Recource()
 {};

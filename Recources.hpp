@@ -30,6 +30,7 @@ class Recource
         void set_player(Player* _player);
         float get_hp();
         float get_toughness();
+        string get_name();
         
         ~Recource();
 };

@@ -58,7 +58,7 @@ void Game::play()
     
     clear();
     cout << "Select your action: \n";
-    const string options[] = {"Mine", "Wait"};
+    const string options[] = {"Mine", "Wait", "Check"};
     display_options_horizontal(options);
     cout << "\n";
     prompt_choice();
@@ -73,6 +73,10 @@ void Game::play()
         cout << "Wait (1 tick)";
         wait(1);
     }
+    else if(get_choice() == "3")
+    {
+        check_vein();
+    }
     
     
     //cout << "Game placeholder\n";
@@ -81,6 +85,13 @@ void Game::mine()
 {
     
     show_time();
+}
+void Game::check_vein()
+{
+    cout << "\nVein: ";
+    cout << "\nName: " << current_recource.get_name();
+    cout << "\nDurability: " << current_recource.get_hp();
+    cout << "\nToughness: " << current_recource.get_toughness();
 }
 void Game::wait(int time_tick)
 {
