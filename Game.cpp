@@ -56,34 +56,39 @@ void Game::play()
     cout << "Done!\n";
     
     
-    clear();
     cout << "Select your action: \n";
-    const string options[] = {"Mine", "Wait", "Check"};
-    display_options_horizontal(options);
-    cout << "\n";
-    prompt_choice();
-    if(get_choice() == "1")
+    while(true)
     {
-        cout << "Mine";
-        mine();
-        wait(1);
+        const string options[] = {"Mine", "Wait", "Check"};
+        display_options_horizontal(options);
+        cout << "\n";
+        prompt_choice();
+        clear();
+        if(get_choice() == "1")
+        {
+            cout << "Mine";
+            mine();
+            wait(1);
+        }
+        else if(get_choice() == "2")
+        {
+            cout << "Wait (1 tick)";
+            wait(1);
+        }
+        else if(get_choice() == "3")
+        {
+            check_vein();
+        }
+        else
+        {
+            break;
+        }
     }
-    else if(get_choice() == "2")
-    {
-        cout << "Wait (1 tick)";
-        wait(1);
-    }
-    else if(get_choice() == "3")
-    {
-        check_vein();
-    }
-    
-    
     //cout << "Game placeholder\n";
 }
 void Game::mine()
 {
-    
+    current_recource.damage_recource(player.get_damage());
     show_time();
 }
 void Game::check_vein()

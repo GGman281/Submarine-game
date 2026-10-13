@@ -18,3 +18,13 @@ void Player::get_item_at(int id)
 {
     
 }
+
+void Player::set_damage(int new_damage)
+{
+    damage = new_damage;
+}
+
+int Player::get_damage()
+{
+    return damage;
+}
