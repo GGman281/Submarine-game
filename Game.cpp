@@ -84,11 +84,30 @@ void Game::play()
             break;
         }
     }
-    //cout << "Game placeholder\n";
 }
 void Game::mine()
 {
-    current_recource.damage_recource(player.get_damage());
+    if(mining)
+    {
+        if(mining_available_in_cycles == 0 && mining_available_in_ticks == 0)
+        {
+            cout << "Mined. Durability decreased! \n";
+            current_recource.damage_recource(player.get_damage());
+            mining = false;
+        }
+        else
+        {
+            cout << "Ticks until mining complete: " << mining_available_in_ticks << "\n";
+            cout << "Cycles until mining complete: " << mining_available_in_cycles << "\n";
+        }
+    }
+    else
+    {
+        int all_ticks = current_recource.get_hp();
+        mining_available_in_cycles = floor(all_ticks/ticks_per_cycle);
+        mining_available_in_ticks = all_ticks - (mining_available_in_cycles*ticks_per_cycle);
+        mining = true;
+    }
 }
 void Game::check_vein()
 {
@@ -101,6 +120,22 @@ void Game::check_vein()
 void Game::wait(int time_tick)
 {
     add_tick(time_tick);
+    if(mining_available_in_ticks != 0)
+    {
+        mining_available_in_ticks -= time_tick;
+        
+    }
+    
+    if(mining_available_in_ticks < 0 && mining_available_in_cycles != 0)
+    {
+        mining_available_in_cycles -= 1;
+        mining_available_in_ticks += ticks_per_cycle;
+        return;
+    }
+    else if(mining_available_in_ticks < 0 && mining_available_in_cycles == 0)
+    {
+        mining_available_in_ticks = 0;
+    }
 }
 void Game::add_tick(int amount)
 {

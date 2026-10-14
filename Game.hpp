@@ -2,6 +2,7 @@
 #include<iostream>
 #include<string>
 #include<cstdlib>
+#include<math.h>
 #include"Recources.hpp"
 #include"Player.hpp"
 #include"Global.hpp"
@@ -20,6 +21,9 @@ class Game
         int tick = 0;
         int cycle = 0;
         const int ticks_per_cycle = 20;
+        int mining_available_in_ticks = 0;
+        int mining_available_in_cycles = 0;
+        bool mining = false;
     public:
         void Welcome();
         void set_choice(string choice);
