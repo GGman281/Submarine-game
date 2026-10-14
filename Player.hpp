@@ -19,5 +19,6 @@ class Player
         void set_item(Item item);
         void get_item_at(int id);
         void set_damage(int new_damage);
+        void display_inventory();
         int get_damage();
 };

@@ -19,6 +19,21 @@ void Player::get_item_at(int id)
     
 }
 
+void Player::display_inventory()
+{
+    if(items.size() == 0)
+    {
+        cout << "Inventory is empty \n";
+    }
+    else
+    {
+        for(int i = 0; i < items.size(); i++)
+        {
+            cout << i+1 << ") " << items[i].get_name() << "\n";
+        }
+    }
+}
+
 void Player::set_damage(int new_damage)
 {
     damage = new_damage;

@@ -59,7 +59,7 @@ void Game::play()
     while(true)
     {
         cout << "Select your action: \n";
-        const string options[] = {"Mine", "Wait", "Check"};
+        const string options[] = {"Mine", "Wait", "Check", "Inventory"};
         display_options_horizontal(options);
         cout << "\n";
         prompt_choice();
@@ -78,6 +78,10 @@ void Game::play()
         else if(get_choice() == "3")
         {
             check_vein();
+        }
+        else if(get_choice() == "4")
+        {
+            // Todo: add inventory function
         }
         else
         {

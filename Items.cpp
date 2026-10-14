@@ -22,4 +22,8 @@ void Item::set_amount(int amount)
         this->~Item();
     }  
 };
+string Item::get_name()
+{
+    return name;
+}
 Item::~Item() {};
