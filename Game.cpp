@@ -50,6 +50,7 @@ void Game::tutorial_options(string answer)
 }
 void Game::play()
 {
+    clear();
     cout << "Loading... \n";
     current_recource = recource_patterns[rand() % recource_patterns.size()];
     current_recource.set_player(&player);
@@ -81,7 +82,7 @@ void Game::play()
         }
         else if(get_choice() == "4")
         {
-            player.display_inventory(); // Todo: fix amount issue
+            player.display_inventory(); 
         }
         else
         {

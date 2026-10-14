@@ -13,7 +13,7 @@ void Recource::damage_recource(float damage)
 }
 void Recource::recource_destroyed()
 {
-    item.set_amount(rand() * drop_max + drop_min);
+    item.set_amount(drop_min + rand() % (drop_max - drop_min + 1));
     player->set_item(item);
     this->~Recource();
 }

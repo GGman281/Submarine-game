@@ -15,12 +15,14 @@ string Item::get_id()
 {
     return id;
 };
-void Item::set_amount(int amount)
+void Item::set_amount(int _amount)
 {
-    if(amount == 0)
+    if(_amount == 0)
     {
         this->~Item();
+        return;
     }  
+    amount = _amount;
 };
 string Item::get_name()
 {
