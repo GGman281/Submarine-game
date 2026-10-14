@@ -29,7 +29,7 @@ void Player::display_inventory()
     {
         for(int i = 0; i < items.size(); i++)
         {
-            cout << i+1 << ") " << items[i].get_name() << "\n";
+            cout << i+1 << ") " << items[i].get_name() << ": " << items[i].get_amount() << "\n";
         }
     }
 }

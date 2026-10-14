@@ -81,11 +81,11 @@ void Game::play()
         }
         else if(get_choice() == "4")
         {
-            // Todo: add inventory function
+            player.display_inventory(); // Todo: fix amount issue
         }
         else
         {
-            break;
+            cout << "wrong input\n";
         }
     }
 }
