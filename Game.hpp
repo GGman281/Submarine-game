@@ -37,6 +37,7 @@ class Game
         void mine();
         void wait(int time_tick);
         void check_vein();
+        void regenerate_recource();
         Game();
         string get_choice();
 };

@@ -53,8 +53,7 @@ void Game::play()
     srand(time(0));
     clear();
     cout << "Loading... \n";
-    current_recource = recource_patterns[rand() % recource_patterns.size()];
-    current_recource.set_player(&player);
+    regenerate_recource();
     cout << "Done!\n";
     
     while(true)
@@ -110,7 +109,7 @@ void Game::mine()
             if(current_recource.get_hp() == 0)
             {
                 current_recource.recource_destroyed();
-                current_recource = recource_patterns[rand() % recource_patterns.size()];
+                regenerate_recource();
             }
         }
     }
@@ -121,6 +120,11 @@ void Game::mine()
         mining_available_in_ticks = all_ticks - (mining_available_in_cycles*ticks_per_cycle);
         mining = true;
     }
+}
+void Game::regenerate_recource()
+{
+    current_recource = recource_patterns[rand() % recource_patterns.size()];
+    current_recource.set_player(&player);
 }
 void Game::check_vein()
 {

@@ -14,7 +14,7 @@ class Player
 {
     private:
         vector<Item> items;
-        int damage = 5;
+        int damage = 1;
     public:
         void set_item(Item item);
         void get_item_at(int id);
