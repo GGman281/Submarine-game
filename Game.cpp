@@ -50,21 +50,27 @@ void Game::tutorial_options(string answer)
 }
 void Game::play()
 {
+    srand(time(0));
     clear();
     cout << "Loading... \n";
     current_recource = recource_patterns[rand() % recource_patterns.size()];
     current_recource.set_player(&player);
     cout << "Done!\n";
     
-    
     while(true)
     {
+        srand(time(0));
         cout << "Select your action: \n";
         const string options[] = {"Mine", "Wait", "Check", "Inventory"};
         display_options_horizontal(options);
         cout << "\n";
         prompt_choice();
         clear();
+        if(mining_available_in_ticks != 0 || mining_available_in_cycles != 0)
+        {
+            cout << "Ticks until mining complete: " << mining_available_in_ticks << "\n";
+            cout << "Cycles until mining complete: " << mining_available_in_cycles << "\n";
+        }
         if(get_choice() == "1")
         {
             cout << "Mine\n";
@@ -89,6 +95,8 @@ void Game::play()
             cout << "wrong input\n";
         }
     }
+    
+    
 }
 void Game::mine()
 {
@@ -99,11 +107,11 @@ void Game::mine()
             cout << "Mined. Durability decreased! \n";
             current_recource.damage_recource(player.get_damage());
             mining = false;
-        }
-        else
-        {
-            cout << "Ticks until mining complete: " << mining_available_in_ticks << "\n";
-            cout << "Cycles until mining complete: " << mining_available_in_cycles << "\n";
+            if(current_recource.get_hp() == 0)
+            {
+                current_recource.recource_destroyed();
+                current_recource = recource_patterns[rand() % recource_patterns.size()];
+            }
         }
     }
     else
@@ -131,7 +139,7 @@ void Game::wait(int time_tick)
         
     }
     
-    if(mining_available_in_ticks < 0 && mining_available_in_cycles != 0)
+    if(mining_available_in_ticks <= 0 && mining_available_in_cycles != 0)
     {
         mining_available_in_cycles -= 1;
         mining_available_in_ticks += ticks_per_cycle;

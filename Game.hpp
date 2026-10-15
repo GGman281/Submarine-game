@@ -3,6 +3,7 @@
 #include<string>
 #include<cstdlib>
 #include<math.h>
+#include<ctime>
 #include"Recources.hpp"
 #include"Player.hpp"
 #include"Global.hpp"

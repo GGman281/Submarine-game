@@ -5,7 +5,7 @@ void Recource::damage_recource(float damage)
 {
     if(hp < abs(damage))
     {
-        recource_destroyed();
+        hp = 0;
         return;
     }
     
