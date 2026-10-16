@@ -16,6 +16,7 @@ class Recource
     private:
         Player* player;
         Item item;
+        int max_hp = 0;
         float hp = 0;
         float toughness = 1;
         string id = "";
@@ -29,6 +30,7 @@ class Recource
         void set_drop(Item drop);
         void set_player(Player* _player);
         float get_hp();
+        int get_max_hp();
         float get_toughness();
         string get_name();
         

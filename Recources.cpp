@@ -32,6 +32,7 @@ Recource::Recource(string _id, string _name, float _hp, float _toughness, Item _
     hp = _hp;
     toughness = _toughness;
     item = _item;
+    max_hp = hp;
     if(min != -1)
     {
         drop_min = min;
@@ -53,6 +54,10 @@ Recource::Recource(string _id, string _name, float _hp, float _toughness, Item _
 float Recource::get_hp()
 {
     return hp;
+}
+int Recource::get_max_hp()
+{
+    return max_hp;
 }
 float Recource::get_toughness()
 {

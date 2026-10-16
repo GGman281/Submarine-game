@@ -70,6 +70,10 @@ void Game::play()
             cout << "Ticks until mining complete: " << mining_available_in_ticks << "\n";
             cout << "Cycles until mining complete: " << mining_available_in_cycles << "\n";
         }
+        else
+        {
+            cout << "Use \"Mine\" option to finish up mining process";
+        }
         if(get_choice() == "1")
         {
             cout << "Mine\n";
@@ -115,7 +119,7 @@ void Game::mine()
     }
     else
     {
-        int all_ticks = current_recource.get_hp();
+        int all_ticks = current_recource.get_max_hp();
         mining_available_in_cycles = floor(all_ticks/ticks_per_cycle);
         mining_available_in_ticks = all_ticks - (mining_available_in_cycles*ticks_per_cycle);
         mining = true;
