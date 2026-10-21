@@ -4,11 +4,43 @@
 
 void Save_manager::save()
 {
+    string temp_save_name = "save";
+    int file_number = 0;
+    while(!file_is_empty(temp_save_name + to_string(file_number)))
+    {
+        file_number++;
+    }
     
+    temp_save_name += to_string(file_number);
+    
+    fstream save_stream("Saves/"+ temp_save_name +".txt", std::ios::app);
+    save_stream << "Hello world";
+    save_stream.close();
+}
+bool Save_manager::file_is_empty(const string filename)
+{
+    fstream file_check_stream("Saves/" + filename + ".txt", std::ios::in);
+    string temp;
+    if (getline(file_check_stream, temp))
+    {
+        return false;
+    }
+    return true;
+
+    
+    file_check_stream.close();
 }
 void Save_manager::load()
 {
+    //Dummy code, filename will be chosen by user
+    fstream load_stream("Saves/test.txt");
+    string text = "";
+    while (getline(load_stream, text))
+    {
+    }
     
+    load_stream.close();
+    cout << text << "\n";
 }
 void Save_manager::save_data_to_file()
 {

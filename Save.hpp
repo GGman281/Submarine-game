@@ -1,11 +1,19 @@
+#pragma once
+#include<fstream>
+#include<iostream>
+#include<string>
 
-
-
+using std::fstream;
+using std::string;
+using std::cout;
+using std::getline;
+using std::to_string;
 
 class Save_manager
 {
     public:
         void save();
+        bool file_is_empty(const string file_name);
         void load();
         void save_data_to_file();
         void get_data_from_file();

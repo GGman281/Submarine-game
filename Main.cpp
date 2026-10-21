@@ -3,6 +3,7 @@
 #include "Menu.hpp"
 #include "Game.hpp"
 #include "Global.hpp"
+#include "Save.hpp"
 
 using std::cout;
 using std::cin;
@@ -24,6 +25,9 @@ int main()
     main_menu_instance.~Menu();
     
     clear();
+    
+    Save_manager save_manager;
+    save_manager.save();
     
     Game game_instance;
     game_instance.Welcome();
