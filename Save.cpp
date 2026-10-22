@@ -1,8 +1,8 @@
 #include "Save.hpp"
+#include "Global.hpp"
 
 
-
-void Save_manager::save()
+void Save_manager::save(Game game)
 {
     string temp_save_name = "save";
     int file_number = 0;
@@ -14,8 +14,21 @@ void Save_manager::save()
     temp_save_name += to_string(file_number);
     
     fstream save_stream("Saves/"+ temp_save_name +".txt", std::ios::app);
-    save_stream << "Hello world";
+    
+    //TODO: save system Attribute{Property:"value",Property:"Value"}
+    
+    
+    
     save_stream.close();
+}
+
+void Save_manager::add_attribute(const string name)
+{
+
+}
+void Save_manager::add_property(const string name, const string value)
+{
+
 }
 bool Save_manager::file_is_empty(const string filename)
 {
@@ -26,8 +39,6 @@ bool Save_manager::file_is_empty(const string filename)
         return false;
     }
     return true;
-
-    
     file_check_stream.close();
 }
 void Save_manager::load()

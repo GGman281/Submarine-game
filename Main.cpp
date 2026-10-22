@@ -26,8 +26,6 @@ int main()
     
     clear();
     
-    Save_manager save_manager;
-    save_manager.save();
     
     Game game_instance;
     game_instance.Welcome();
@@ -35,6 +33,8 @@ int main()
     game_instance.tutorial_options(game_instance.get_choice());
     game_instance.play();
     
+    Save_manager save_manager;
+    save_manager.save(game_instance);
     
     /* 
     int test;

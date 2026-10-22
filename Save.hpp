@@ -2,6 +2,7 @@
 #include<fstream>
 #include<iostream>
 #include<string>
+#include "Game.hpp"
 
 using std::fstream;
 using std::string;
@@ -12,7 +13,9 @@ using std::to_string;
 class Save_manager
 {
     public:
-        void save();
+        void save(Game game);
+        void add_attribute(const string name);
+        void add_property(const string name, const string value);
         bool file_is_empty(const string file_name);
         void load();
         void save_data_to_file();
