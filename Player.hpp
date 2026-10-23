@@ -21,4 +21,5 @@ class Player
         void set_damage(int new_damage);
         void display_inventory();
         int get_damage();
+        vector<Item> get_inventory();
 };

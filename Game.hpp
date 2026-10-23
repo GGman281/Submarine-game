@@ -21,10 +21,11 @@ class Game
         Player player;
         int tick = 0;
         int cycle = 0;
-        const int ticks_per_cycle = 20;
         int mining_available_in_ticks = 0;
         int mining_available_in_cycles = 0;
         bool mining = false;
+        
+        const int TICKS_PER_CYCLE = 20;
     public:
         void Welcome();
         void set_choice(string choice);
@@ -39,8 +40,13 @@ class Game
         void check_vein();
         void regenerate_recource();
         Game();
+        bool can_mine();
         string get_choice();
         int get_tick();
         int get_cycle();
+        int get_mining_tick();
+        int get_mining_cycle();
         Recource get_current_recource();
+        Player get_player();
+        
 };

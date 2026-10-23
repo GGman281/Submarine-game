@@ -126,8 +126,8 @@ void Game::mine()
     else
     {
         int all_ticks = current_recource.get_max_hp();
-        mining_available_in_cycles = floor(all_ticks/ticks_per_cycle);
-        mining_available_in_ticks = all_ticks - (mining_available_in_cycles*ticks_per_cycle);
+        mining_available_in_cycles = floor(all_ticks/TICKS_PER_CYCLE);
+        mining_available_in_ticks = all_ticks - (mining_available_in_cycles*TICKS_PER_CYCLE);
         mining = true;
     }
 }
@@ -156,7 +156,7 @@ void Game::wait(int time_tick)
     if(mining_available_in_ticks <= 0 && mining_available_in_cycles != 0)
     {
         mining_available_in_cycles -= 1;
-        mining_available_in_ticks += ticks_per_cycle;
+        mining_available_in_ticks += TICKS_PER_CYCLE;
         return;
     }
     else if(mining_available_in_ticks < 0 && mining_available_in_cycles == 0)
@@ -167,28 +167,30 @@ void Game::wait(int time_tick)
 void Game::add_tick(int amount)
 {
     tick += amount;
-    if(tick >= ticks_per_cycle)
+    if(tick >= TICKS_PER_CYCLE)
     {
-        tick -= ticks_per_cycle;
+        tick -= TICKS_PER_CYCLE;
         cycle++;
     }
     show_time();
 }
 void Game::show_time()
 {
-    cout << "Current tick: " << tick << "/" << ticks_per_cycle << "\n";
+    cout << "Current tick: " << tick << "/" << TICKS_PER_CYCLE << "\n";
     cout << "Current cycle: " << cycle << "\n";
 }
 Game::Game() : current_recource(recource_patterns[0])
 {
     
 }
-
+bool Game::can_mine()
+{
+    return mining;
+}
 string Game::get_choice()
 {
     return current_choice;
 }
-
 int Game::get_tick()
 {
     return tick;
@@ -197,7 +199,19 @@ int Game::get_cycle()
 {
     return cycle;
 }
+int Game::get_mining_tick()
+{
+    return mining_available_in_ticks;
+}
+int Game::get_mining_cycle()
+{
+    return mining_available_in_cycles;
+}
 Recource Game::get_current_recource()
 {
     return current_recource;
+}
+Player Game::get_player()
+{
+    return player;
 }

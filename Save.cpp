@@ -16,9 +16,11 @@ void Save_manager::save(Game game)
     
     fstream save_stream("Saves/"+ temp_save_name +".txt", std::ios::app);
     
-    //TODO: save system Attribute{Property"value",Property"Value"}
+    // save system Attribute{Property"value",Property"Value"}
     // name [ how_it's_saved ]
     
+    
+    // Game
     // time [ time{ticks"tick",cycles"cycle"} ]
     add_attribute("time", save_stream);
     add_property("ticks", to_string(game.get_tick()), save_stream);
@@ -33,7 +35,36 @@ void Save_manager::save(Game game)
     add_property("health", to_string(game.get_current_recource().get_hp()), save_stream);
     save_stream << "}";
     
+    // mining: [ mining{can_mine"true/false",next_mine_ticks"ticks",next_mine_cycles"cycles"}]
+    add_attribute("mining recource", save_stream);
+    if(game.can_mine())
+    {
+        add_property("can_mine", "true", save_stream);
+    }
+    else
+    {
+        add_property("can_mine", "false", save_stream);
+    }
+    save_stream << ",";
+    add_property("next_mine_ticks", to_string(game.get_mining_tick()), save_stream);
+    save_stream << ",";
+    add_property("next_mine_cycles", to_string(game.get_mining_cycle()), save_stream);
+    save_stream << "}";
     
+    
+    // Player
+    // inventory [ inventory{item{id"id",amount"amount"}item{id"id",amount"amount"}item{id"id",amount"amount"}}]
+    add_attribute("inventory", save_stream);
+    vector<Item> temp_inventory = game.get_player().get_inventory();
+    for(int i = 0; i < temp_inventory.size(); i++)
+    {
+        add_attribute("item" + to_string(i), save_stream);
+        add_property("id", temp_inventory[i].get_id(), save_stream);
+        save_stream << ",";
+        add_property("amount", to_string(temp_inventory[i].get_amount()), save_stream);
+        save_stream << "}";
+    }
+    save_stream << "}";
     
     
     save_stream.close();

@@ -2,6 +2,7 @@
 #include<fstream>
 #include<iostream>
 #include<string>
+#include<vector>
 #include "Game.hpp"
 
 using std::fstream;
@@ -9,6 +10,7 @@ using std::string;
 using std::cout;
 using std::getline;
 using std::to_string;
+using std::vector;
 
 class Save_manager
 {

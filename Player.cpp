@@ -43,3 +43,8 @@ int Player::get_damage()
 {
     return damage;
 }
+
+vector<Item> Player::get_inventory()
+{
+    return items;
+}
