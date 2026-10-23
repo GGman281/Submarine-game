@@ -1,5 +1,6 @@
 #include "Save.hpp"
 #include "Global.hpp"
+#include "Recources.hpp"
 
 
 void Save_manager::save(Game game)
@@ -16,6 +17,22 @@ void Save_manager::save(Game game)
     fstream save_stream("Saves/"+ temp_save_name +".txt", std::ios::app);
     
     //TODO: save system Attribute{Property"value",Property"Value"}
+    // name [ how_it's_saved ]
+    
+    // time [ time{ticks"tick",cycles"cycle"} ]
+    add_attribute("time", save_stream);
+    add_property("ticks", to_string(game.get_tick()), save_stream);
+    save_stream << ",";
+    add_property("cycles", to_string(game.get_cycle()), save_stream);
+    save_stream << "}";
+    
+    // current recource: [ current recource{id"id",health"hp"} ]
+    add_attribute("current recource", save_stream);
+    add_property("id", game.get_current_recource().get_id(), save_stream);
+    save_stream << ",";
+    add_property("health", to_string(game.get_current_recource().get_hp()), save_stream);
+    save_stream << "}";
+    
     
     
     
@@ -42,8 +59,8 @@ bool Save_manager::file_is_empty(const string filename)
     {
         return false;
     }
-    return true;
     file_check_stream.close();
+    return true;
 }
 void Save_manager::load()
 {

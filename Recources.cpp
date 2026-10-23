@@ -67,5 +67,9 @@ string Recource::get_name()
 {
     return name;
 }
+string Recource::get_id()
+{
+    return id;
+}
 Recource::~Recource()
 {};

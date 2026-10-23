@@ -33,9 +33,6 @@ int main()
     game_instance.tutorial_options(game_instance.get_choice());
     game_instance.play();
     
-    Save_manager save_manager;
-    save_manager.save(game_instance);
-    
     /* 
     int test;
     cin >> test;

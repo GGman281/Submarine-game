@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include "Save.hpp"
 
 
 void Game::Welcome()
@@ -60,7 +61,7 @@ void Game::play()
     {
         srand(time(0));
         cout << "Select your action: \n";
-        const string options[] = {"Mine", "Wait", "Check", "Inventory"};
+        const string options[] = {"Mine", "Wait", "Check", "Inventory", "Save"};
         display_options_horizontal(options);
         cout << "\n";
         prompt_choice();
@@ -92,6 +93,11 @@ void Game::play()
         else if(get_choice() == "4")
         {
             player.display_inventory(); 
+        }
+        else if(get_choice() == "5")
+        {
+            Save_manager save;
+            save.save(*this);
         }
         else
         {
@@ -190,4 +196,8 @@ int Game::get_tick()
 int Game::get_cycle()
 {
     return cycle;
+}
+Recource Game::get_current_recource()
+{
+    return current_recource;
 }

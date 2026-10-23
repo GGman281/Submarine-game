@@ -42,4 +42,5 @@ class Game
         string get_choice();
         int get_tick();
         int get_cycle();
+        Recource get_current_recource();
 };

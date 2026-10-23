@@ -33,6 +33,7 @@ class Recource
         int get_max_hp();
         float get_toughness();
         string get_name();
+        string get_id();
         
         ~Recource();
 };
