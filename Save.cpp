@@ -15,20 +15,24 @@ void Save_manager::save(Game game)
     
     fstream save_stream("Saves/"+ temp_save_name +".txt", std::ios::app);
     
-    //TODO: save system Attribute{Property:"value",Property:"Value"}
+    //TODO: save system Attribute{Property"value",Property"Value"}
     
     
     
     save_stream.close();
 }
 
-void Save_manager::add_attribute(const string name)
+void Save_manager::add_attribute(const string name, fstream& file)
 {
-
+    file << name + "{";
 }
-void Save_manager::add_property(const string name, const string value)
+void Save_manager::add_property(const string name, const string value, fstream& file)
 {
-
+    file << name + "\"" + value + "\"";
+}
+void Save_manager::add_property(const string value, fstream& file)
+{
+    file << "\"" + value + "\"";
 }
 bool Save_manager::file_is_empty(const string filename)
 {

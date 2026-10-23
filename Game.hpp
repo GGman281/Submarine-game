@@ -40,4 +40,6 @@ class Game
         void regenerate_recource();
         Game();
         string get_choice();
+        int get_tick();
+        int get_cycle();
 };

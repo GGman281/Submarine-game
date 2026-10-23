@@ -182,3 +182,12 @@ string Game::get_choice()
 {
     return current_choice;
 }
+
+int Game::get_tick()
+{
+    return tick;
+}
+int Game::get_cycle()
+{
+    return cycle;
+}

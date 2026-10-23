@@ -14,8 +14,9 @@ class Save_manager
 {
     public:
         void save(Game game);
-        void add_attribute(const string name);
-        void add_property(const string name, const string value);
+        void add_attribute(const string name, fstream& file);
+        void add_property(const string name, const string value, fstream& file);
+        void add_property(const string value, fstream& file);
         bool file_is_empty(const string file_name);
         void load();
         void save_data_to_file();
