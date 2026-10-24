@@ -17,27 +17,28 @@ int main()
     Menu main_menu_instance;
     main_menu_instance.welcome();
     main_menu_instance.get_answer();
-    if(main_menu_instance.get_choice() != "1")
+    if(main_menu_instance.get_choice() == "1")
     {
+        main_menu_instance.~Menu();
+        clear();
+        Game game_instance;
+        game_instance.Welcome();
+        game_instance.prompt_choice();
+        game_instance.tutorial_options(game_instance.get_choice());
+        game_instance.play();
+    }
+    else if(main_menu_instance.get_choice() == "2")
+    {
+        Save_manager loader;
+        loader.load();
+    }
+    else
+    {
+        cout << "WIP";
         return 1;
-    };
+    }
     //Todo: more menu code
-    main_menu_instance.~Menu();
     
-    clear();
-    
-    
-    Game game_instance;
-    game_instance.Welcome();
-    game_instance.prompt_choice();
-    game_instance.tutorial_options(game_instance.get_choice());
-    game_instance.play();
-    
-    /* 
-    int test;
-    cin >> test;
-    main_menu_instance.set_choice(test);
-    cout << std::endl << main_menu_instance.get_choice(); */
     
     return 0;
 }

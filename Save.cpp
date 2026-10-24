@@ -96,14 +96,75 @@ bool Save_manager::file_is_empty(const string filename)
 void Save_manager::load()
 {
     //Dummy code, filename will be chosen by user
+    
+    if(filesystem::is_empty("Saves/"))
+    {
+        cout << "Error: no save files found";
+        return;
+    }
+    
+    directory_iterator dir("Saves/");
+    vector<string> save_files;
+    for(const directory_entry& entry : dir)
+    {
+        if(!entry.is_regular_file())
+        {
+            continue;
+        }
+        if(entry.path().extension() == ".txt")
+        {
+            save_files.push_back(entry.path().filename().string());
+        }
+    }
+    
+    
+    string save_file = "";
+    if(save_files.size() == 1)
+    {
+        save_file = save_files[0];
+    }
+    else
+    {
+        bool correct_option = false;
+        while(!correct_option)
+        {
+            try
+            {
+                clear();
+                int option;
+                display_options_vertical(save_files);
+                cout << "Choose option: ";
+                cin >> option;
+                option--;
+                
+                if(option < 0 || option >= save_files.size())
+                {
+                    throw std::exception();
+                }
+                
+                save_file = save_files[option];
+                
+                correct_option = true;
+            }
+            catch(const std::exception& e)
+            {
+                std::cerr << e.what() << '\n';
+                cin.clear();
+                cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');  
+                cout << "Try again.\n";
+            }
+        }
+    }
+    
+    cout << save_file;
+    return;
     fstream load_stream("Saves/test.txt");
-    string text = "";
-    while (getline(load_stream, text))
+    while (getline(load_stream, save_file))
     {
     }
     
     load_stream.close();
-    cout << text << "\n";
+    cout << save_file << "\n";
 }
 void Save_manager::save_data_to_file()
 {

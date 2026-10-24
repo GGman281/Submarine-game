@@ -3,6 +3,8 @@
 #include<iostream>
 #include<string>
 #include<vector>
+#include<filesystem>
+#include<limits>
 #include "Game.hpp"
 
 using std::fstream;
@@ -11,6 +13,10 @@ using std::cout;
 using std::getline;
 using std::to_string;
 using std::vector;
+
+namespace filesystem = std::filesystem;
+using filesystem::directory_iterator;
+using filesystem::directory_entry;
 
 class Save_manager
 {
