@@ -1,7 +1,7 @@
 #include "Save.hpp"
 #include "Global.hpp"
 #include "Recources.hpp"
-
+#include "Player.hpp"
 
 void Save_manager::save(Game game)
 {
@@ -24,14 +24,12 @@ void Save_manager::save(Game game)
     // time [ time{ticks"tick",cycles"cycle"} ]
     add_attribute("time", save_stream);
     add_property("ticks", to_string(game.get_tick()), save_stream);
-    save_stream << ",";
     add_property("cycles", to_string(game.get_cycle()), save_stream);
     save_stream << "}";
     
     // current recource: [ current recource{id"id",health"hp"} ]
     add_attribute("current recource", save_stream);
     add_property("id", game.get_current_recource().get_id(), save_stream);
-    save_stream << ",";
     add_property("health", to_string(game.get_current_recource().get_hp()), save_stream);
     save_stream << "}";
     
@@ -45,9 +43,7 @@ void Save_manager::save(Game game)
     {
         add_property("can_mine", "false", save_stream);
     }
-    save_stream << ",";
     add_property("next_mine_ticks", to_string(game.get_mining_tick()), save_stream);
-    save_stream << ",";
     add_property("next_mine_cycles", to_string(game.get_mining_cycle()), save_stream);
     save_stream << "}";
     
@@ -60,7 +56,6 @@ void Save_manager::save(Game game)
     {
         add_attribute("item" + to_string(i), save_stream);
         add_property("id", temp_inventory[i].get_id(), save_stream);
-        save_stream << ",";
         add_property("amount", to_string(temp_inventory[i].get_amount()), save_stream);
         save_stream << "}";
     }
@@ -93,14 +88,18 @@ bool Save_manager::file_is_empty(const string filename)
     file_check_stream.close();
     return true;
 }
-void Save_manager::load()
+
+
+
+
+
+Game Save_manager::load()
 {
     //Dummy code, filename will be chosen by user
     
     if(filesystem::is_empty("Saves/"))
     {
         cout << "Error: no save files found";
-        return;
     }
     
     directory_iterator dir("Saves/");
@@ -156,23 +155,93 @@ void Save_manager::load()
         }
     }
     
-    cout << save_file;
-    return;
-    fstream load_stream("Saves/test.txt");
-    while (getline(load_stream, save_file))
+    string save_text;
+    fstream load_stream("Saves/" + save_file);
+    while (getline(load_stream, save_text)){}
+    
+    int game_tick = 0;
+    int game_cycle = 0;
+    
+    string game_current_recource_id = "";
+    int game_current_recource_amount = 0;
+    
+    bool can_mine = false;
+    int ticks_till_mine = 0;
+    int cycles_till_mine = 0;
+    
+    Player load_player;
+    
+    
+    while(save_text.length() > 1)
     {
+        string attribute = get_attribute(save_text);
+        if(attribute == "time")
+        {
+            vector<string> property_values;
+            while(save_text[0] != '}')
+            {
+                cout << "Getting " << get_property_name(save_text) << "\n";
+                property_values.push_back(get_property_value(save_text));
+            }
+            game_tick = std::stoi(property_values[0]);
+            game_cycle = std::stoi(property_values[1]);
+            
+        }
+        else if(attribute == "current recource")
+        {
+            
+        }
+        else if(attribute == "mining")
+        {
+            
+        }
+        else if(attribute == "inventory")
+        {
+            
+        }
+        cout << "Loop done";
+        // remove "}" 
+        save_text.erase(0, 1);
+        
     }
+    
     
     load_stream.close();
     cout << save_file << "\n";
 }
-void Save_manager::save_data_to_file()
+
+string Save_manager::get_attribute(string& save_text)
 {
-    
-}
-void Save_manager::get_data_from_file()
-{
-    
+    string attribute = "";
+    while(save_text[0] != '{')
+    {
+        attribute += save_text[0];
+        save_text.erase(0, 1);
+    }
+    save_text.erase(0, 1); //erase { character
+    return attribute;
 }
 
-
+string Save_manager::get_property_name(string& save_text)
+{
+    string property_name = "";
+    while(save_text[0] != '"')
+    {
+        property_name += save_text[0];
+        save_text.erase(0, 1);
+    }
+    save_text.erase(0, 1); // erase first " character
+    return property_name;    
+}
+string Save_manager::get_property_value(string& save_text)
+{
+    string property_value = "";
+    while(save_text[0] != '"')
+    {
+        property_value += save_text[0];
+        save_text.erase(0, 1);
+        
+    }
+    save_text.erase(0, 1); // erase last " character
+    return property_value;
+}

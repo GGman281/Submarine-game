@@ -29,6 +29,7 @@ int main()
     }
     else if(main_menu_instance.get_choice() == "2")
     {
+        main_menu_instance.~Menu();
         Save_manager loader;
         loader.load();
     }
