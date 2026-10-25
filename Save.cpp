@@ -34,7 +34,7 @@ void Save_manager::save(Game game)
     save_stream << "}";
     
     // mining: [ mining{can_mine"true/false",next_mine_ticks"ticks",next_mine_cycles"cycles"}]
-    add_attribute("mining recource", save_stream);
+    add_attribute("mining", save_stream);
     if(game.can_mine())
     {
         add_property("can_mine", "true", save_stream);
@@ -177,7 +177,7 @@ Game Save_manager::load()
         string attribute = get_attribute(save_text);
         if(attribute == "time")
         {
-            vector<string> property_values;
+            vector<string> property_values; // ticks, cycles
             while(save_text[0] != '}')
             {
                 cout << "Getting " << get_property_name(save_text) << "\n";
@@ -189,17 +189,37 @@ Game Save_manager::load()
         }
         else if(attribute == "current recource")
         {
-            
+            vector<string> property_values; // id, health
+            while(save_text[0] != '}')
+            {
+                cout << "Getting " << get_property_name(save_text) << "\n";
+                property_values.push_back(get_property_value(save_text));
+            }
+            game_current_recource_id = property_values[0];
+            game_current_recource_amount = std::stof(property_values[1]);
         }
         else if(attribute == "mining")
         {
+            vector<string> property_values; // can_mine, next_mine_ticks, next_mine_cycles
+            while(save_text[0] != '}')
+            {
+                cout << "Getting " << get_property_name(save_text) << "\n";
+                property_values.push_back(get_property_value(save_text));
+            }
             
+            if(property_values[0] == "true")
+            {
+                can_mine = true;
+            }
+            
+            ticks_till_mine = std::stoi(property_values[1]);
+            cycles_till_mine = std::stoi(property_values[2]);
         }
         else if(attribute == "inventory")
         {
-            
+            cout << "Successful get to inventory";
+            //to be done
         }
-        cout << "Loop done";
         // remove "}" 
         save_text.erase(0, 1);
         
