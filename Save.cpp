@@ -98,10 +98,6 @@ Game Save_manager::load()
 {
     //Dummy code, filename will be chosen by user
     
-    if(filesystem::is_empty("Saves/"))
-    {
-        cout << "Error: no save files found";
-    }
     
     directory_iterator dir("Saves/");
     vector<string> save_files;

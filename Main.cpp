@@ -8,7 +8,7 @@
 using std::cout;
 using std::cin;
 using std::getline;
-
+namespace filesystem = std::filesystem;
 
 
 
@@ -29,6 +29,12 @@ int main()
     }
     else if(main_menu_instance.get_choice() == "2")
     {
+        main_menu_instance.~Menu();
+        if(filesystem::is_empty("Saves/"))
+        {
+            cout << "Error: no save files found. Exiting...";
+            return 1;
+        }
         main_menu_instance.~Menu();
         Save_manager loader;
         Game loaded_game = loader.load();
