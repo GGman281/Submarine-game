@@ -15,37 +15,44 @@ namespace filesystem = std::filesystem;
 int main()
 {
     Menu main_menu_instance;
-    main_menu_instance.welcome();
-    main_menu_instance.get_answer();
-    if(main_menu_instance.get_choice() == "1")
+    while(main_menu_instance.get_choice() != "4")
     {
-        main_menu_instance.~Menu();
+        main_menu_instance.welcome();
+        main_menu_instance.get_answer();
         clear();
-        Game game_instance;
-        game_instance.Welcome();
-        game_instance.prompt_choice();
-        game_instance.tutorial_options(game_instance.get_choice());
-        game_instance.start();
-    }
-    else if(main_menu_instance.get_choice() == "2")
-    {
-        main_menu_instance.~Menu();
-        if(filesystem::is_empty("Saves/"))
+        if(main_menu_instance.get_choice() == "1")
         {
-            cout << "Error: no save files found. Exiting...";
-            return 1;
+            main_menu_instance.~Menu();
+            Game game_instance;
+            game_instance.Welcome();
+            game_instance.prompt_choice();
+            game_instance.tutorial_options(game_instance.get_choice());
+            game_instance.start();
         }
-        main_menu_instance.~Menu();
-        Save_manager loader;
-        Game loaded_game = loader.load();
-        cout << "Successfully loaded the game!";
-        loaded_game.play();
+        else if(main_menu_instance.get_choice() == "2")
+        {
+            main_menu_instance.~Menu();
+            if(filesystem::is_empty("Saves/"))
+            {
+                cout << "Error: no save files found. Exiting...";
+                return 1;
+            }
+            main_menu_instance.~Menu();
+            Save_manager loader;
+            Game loaded_game = loader.load();
+            cout << "Successfully loaded the game!";
+            loaded_game.play();
+        }
+        else if(main_menu_instance.get_choice() == "3")
+        {
+            cout << "WIP\n";
+        }
+        else
+        {
+            cout << "Wrong answer.";
+        }
     }
-    else
-    {
-        cout << "WIP";
-        return 1;
-    }
+    
     //Todo: more menu code
     
     
