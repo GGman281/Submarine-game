@@ -61,14 +61,17 @@ void Game::tutorial_options(string answer)
         choice_error();
     }
 }
-void Game::play()
+void Game::start()
 {
     srand(time(0));
     clear();
     cout << "Loading... \n";
     regenerate_recource();
     cout << "Done!\n";
-    
+    play();
+}
+void Game::play()
+{
     while(true)
     {
         srand(time(0));
@@ -85,7 +88,7 @@ void Game::play()
         }
         else
         {
-            cout << "Use \"Mine\" option to finish up mining process";
+            cout << "Use \"Mine\" option to finish up mining process" << "\n";
         }
         if(get_choice() == "1")
         {

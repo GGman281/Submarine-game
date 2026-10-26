@@ -48,6 +48,7 @@ class Game
         void tutorial_options(string answer);
         void add_tick(int amount);
         void show_time();
+        void start();
         void play();
         void mine();
         void wait(int time_tick);

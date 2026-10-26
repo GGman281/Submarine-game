@@ -2,6 +2,7 @@
 #include "Global.hpp"
 #include "Recources.hpp"
 #include "Player.hpp"
+#include "Items.hpp"
 
 void Save_manager::save(Game game)
 {
@@ -158,12 +159,13 @@ Game Save_manager::load()
     string save_text;
     fstream load_stream("Saves/" + save_file);
     while (getline(load_stream, save_text)){}
+    load_stream.close();
     
     int game_tick = 0;
     int game_cycle = 0;
     
     string game_current_recource_id = "";
-    int game_current_recource_amount = 0;
+    float game_current_recource_hp = 0;
     
     bool can_mine = false;
     int ticks_till_mine = 0;
@@ -171,8 +173,7 @@ Game Save_manager::load()
     
     Player load_player;
     
-    
-    while(save_text.length() > 1)
+    while(save_text.length() != 0)
     {
         string attribute = get_attribute(save_text);
         if(attribute == "time")
@@ -196,7 +197,7 @@ Game Save_manager::load()
                 property_values.push_back(get_property_value(save_text));
             }
             game_current_recource_id = property_values[0];
-            game_current_recource_amount = std::stof(property_values[1]);
+            game_current_recource_hp = std::stof(property_values[1]);
         }
         else if(attribute == "mining")
         {
@@ -219,15 +220,51 @@ Game Save_manager::load()
         {
             cout << "Successful get to inventory";
             //to be done
+            while(save_text.length() > 1)
+            {
+                cout << "Item slot: " << get_attribute(save_text);
+                
+                cout << "Getting " << get_property_name(save_text) << "\n";
+                string item_id = get_property_name(save_text);
+                cout << "Getting " << get_property_name(save_text) << "\n";
+                int item_amount = std::stoi(get_property_value(save_text));
+                
+                
+                for(int i = 0; i < item_patterns.size(); i++)
+                {
+                    if(item_patterns[i].get_id() == item_id)
+                    {
+                        Item load_item = item_patterns[i];
+                        load_item.set_amount(item_amount);
+                        load_player.set_item(load_item);
+                        save_text.erase(0, 1); // erase item's } character
+                        break;
+                    }
+                }
+            }
         }
-        // remove "}" 
+        // remove the lastest "}" 
         save_text.erase(0, 1);
-        
     }
     
+    int recource_numeric_position_in_pattern = 0;
+    for(int i = 0; i < recource_patterns.size(); i++)
+    {
+        if(recource_patterns[i].get_id() == game_current_recource_id)
+        {
+            recource_numeric_position_in_pattern = i;
+            break;
+        }
+    }
     
-    load_stream.close();
-    cout << save_file << "\n";
+    Recource load_current_recource = recource_patterns[recource_numeric_position_in_pattern];
+    load_current_recource.set_custom_hp(game_current_recource_hp);
+    load_current_recource.set_player(&load_player);
+    
+    Game loaded_game;
+    loaded_game.load_game(game_tick, game_cycle, load_current_recource, can_mine, ticks_till_mine, cycles_till_mine, load_player);
+    
+    return loaded_game;
 }
 
 string Save_manager::get_attribute(string& save_text)

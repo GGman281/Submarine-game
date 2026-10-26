@@ -25,13 +25,15 @@ int main()
         game_instance.Welcome();
         game_instance.prompt_choice();
         game_instance.tutorial_options(game_instance.get_choice());
-        game_instance.play();
+        game_instance.start();
     }
     else if(main_menu_instance.get_choice() == "2")
     {
         main_menu_instance.~Menu();
         Save_manager loader;
-        loader.load();
+        Game loaded_game = loader.load();
+        cout << "Successfully loaded the game!";
+        loaded_game.play();
     }
     else
     {

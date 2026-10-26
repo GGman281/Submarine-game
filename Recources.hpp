@@ -29,11 +29,12 @@ class Recource
         void recource_destroyed();
         void set_drop(Item drop);
         void set_player(Player* _player);
+        void set_custom_hp(float custom_hp);
         float get_hp();
         int get_max_hp();
         float get_toughness();
         string get_name();
-        string get_id();
+        string get_id() const;
         
         ~Recource();
 };

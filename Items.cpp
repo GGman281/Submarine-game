@@ -11,7 +11,7 @@ int Item::get_amount()
 {
     return amount;
 };
-string Item::get_id()
+string Item::get_id() const
 {
     return id;
 };

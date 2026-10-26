@@ -18,7 +18,7 @@ class Item
         Item(string _id, string _name, int am);
         void set_amount(int _amount);
         string get_name();
-        string get_id();
+        string get_id() const;
         int get_amount();
         
         
