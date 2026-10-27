@@ -4,12 +4,14 @@
 
 using std::vector;
 
+class Craft_item;
+
 class Craft_Manager
 {
     public:
-        bool is_amount_enough(const int amount, const int required_amount);
-        bool can_craft(vector<Item> required_item, Craft_item craft_item);
-        void craft(Player& player);
+        bool player_has_enough(const vector<Item> player_inventory, const Item item_requirement);
+        bool can_craft(vector<Item> player_inventory, Craft_item craft_item);
+        void craft(Player& player, Craft_item craft_item);
 };
 
 class Craft_item : Craft_Manager

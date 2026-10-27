@@ -19,7 +19,7 @@ class Item
         void set_amount(int _amount);
         string get_name();
         string get_id() const;
-        int get_amount();
+        int get_amount() const;
         
         
         ~Item();

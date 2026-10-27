@@ -3,17 +3,48 @@
 
 
 // craft manager
-bool Craft_Manager::is_amount_enough(const int amount, const int required_amount)
+bool Craft_Manager::player_has_enough(const vector<Item> player_inventory, const Item item_requirement)
 {
+    for(int i = 0; i < player_inventory.size(); i++)
+    {
+        if(player_inventory[i].get_id() != item_requirement.get_id())
+        {
+            continue;
+        }
+        
+        if(player_inventory[i].get_amount() >= item_requirement.get_amount())
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
     
+    return false;
 }
-bool Craft_Manager::can_craft(vector<Item> required_item, Craft_item craft_item)
+bool Craft_Manager::can_craft(vector<Item> player_inventory, Craft_item craft_item)
 {
-    
+    const vector<Item> craft_items = craft_item.get_requiremed_items();
+    for(int i = 0; i < craft_items.size(); i++)
+    {
+        if(!player_has_enough(player_inventory, craft_items[i]))
+        {
+            return false;
+        }
+    }
+    return true;
 }
-void Craft_Manager::craft(Player& player)
+void Craft_Manager::craft(Player& player, Craft_item craft_item)
 {
+    vector<Item> player_items = player.get_inventory();
     
+    if(can_craft(player_items, craft_item))
+    {
+        // do craft
+    }
+
 }
 
 // craft item

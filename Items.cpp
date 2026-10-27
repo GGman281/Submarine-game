@@ -7,7 +7,7 @@ Item::Item(string _id, string _name, int am)
     id = _id;
     name = _name;
 }
-int Item::get_amount()
+int Item::get_amount() const
 {
     return amount;
 };
