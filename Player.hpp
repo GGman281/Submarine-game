@@ -17,7 +17,7 @@ class Player
         int damage = 5;
     public:
         void set_item(Item item);
-        void get_item_at(int id);
+        void lower_inventory_item_amount(string item_id, int amount);
         void set_damage(int new_damage);
         void display_inventory();
         int get_damage();

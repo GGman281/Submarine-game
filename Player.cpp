@@ -14,9 +14,20 @@ void Player::set_item(Item item)
     
     items.push_back(item);
 }
-void Player::get_item_at(int id)
+void Player::lower_inventory_item_amount(string item_id, int amount)
 {
-    
+    for(int i = 0; i < items.size(); i++)
+    {
+        if(items[i].get_id() == item_id)
+        {
+            items[i].set_amount(items[i].get_amount() - amount);
+            if(items[i].get_amount() == 0)
+            {
+                items.erase(items.begin() + i);
+            }
+            return;
+        }
+    }
 }
 
 void Player::display_inventory()
