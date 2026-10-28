@@ -45,6 +45,7 @@ void Craft_Manager::craft(Player& player, Craft_item craft_item)
         for(int j = 0; j < craft_item.get_requiremed_items().size(); j++)
         {
             player.lower_inventory_item_amount(craft_item.get_requiremed_items()[j].get_id(), craft_item.get_requiremed_items()[j].get_amount());
+            player.set_item(craft_item.get_result());
         }
     }
 
