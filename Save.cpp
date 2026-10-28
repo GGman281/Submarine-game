@@ -189,7 +189,7 @@ Game Save_manager::load()
             vector<string> property_values; // id, health
             while(save_text[0] != '}')
             {
-                cout << "Getting " << get_property_name(save_text) << "\n";
+                cout << "Getting current recource " << get_property_name(save_text) << "\n";
                 property_values.push_back(get_property_value(save_text));
             }
             game_current_recource_id = property_values[0];
@@ -214,11 +214,9 @@ Game Save_manager::load()
         }
         else if(attribute == "inventory")
         {
-            cout << "Successful get to inventory";
-            //to be done
             while(save_text.length() > 1)
             {
-                cout << "Item slot: " << get_attribute(save_text);
+                cout << "Item slot: " << get_attribute(save_text) << "\n";
                 
                 cout << "Getting " << get_property_name(save_text) << "\n";
                 string item_id = get_property_name(save_text);

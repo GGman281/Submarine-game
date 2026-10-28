@@ -40,7 +40,7 @@ int main()
             main_menu_instance.~Menu();
             Save_manager loader;
             Game loaded_game = loader.load();
-            cout << "Successfully loaded the game!";
+            cout << "Successfully loaded the game!\n";
             loaded_game.play();
         }
         else if(main_menu_instance.get_choice() == "3")
@@ -53,7 +53,6 @@ int main()
         }
     }
     
-    //Todo: more menu code
     
     
     return 0;

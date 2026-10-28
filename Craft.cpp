@@ -49,7 +49,8 @@ void Craft_Manager::craft(Player& player, Craft_item craft_item)
             player.set_item(craft_item.get_result());
         }
     }
-
+    
+    // TODO: more crafts
 }
 void Craft_Manager::load_crafts()
 {
