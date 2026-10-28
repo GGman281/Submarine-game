@@ -1,3 +1,4 @@
+#pragma once
 #include "Items.hpp"
 #include "Player.hpp"
 #include <vector>
@@ -13,9 +14,11 @@ class Craft_Manager
         bool player_has_enough(const vector<Item> player_inventory, const Item item_requirement);
         bool can_craft(vector<Item> player_inventory, Craft_item craft_item);
         void craft(Player& player, Craft_item craft_item);
+        void load_crafts();
+        Item get_item_for_craft(string item_id);
 };
 
-class Craft_item : Craft_Manager
+class Craft_item : public Craft_Manager
 {
     private:
         vector<Item> craft_requirements;

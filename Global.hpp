@@ -4,6 +4,7 @@
 #include<string>
 #include "Items.hpp"
 #include "Recources.hpp"
+#include "Craft.hpp"
 
 using std::cout;
 using std::vector;
@@ -17,6 +18,8 @@ const vector<Item> item_patterns =
     Item("ore_copper", "Copper", 0),
     Item("coal", "Coal", 0)
 };
+
+extern vector<Craft_item> craft_items;
 
 const vector<Recource> recource_patterns = 
 { // Recource(string _id, string _name, float _hp, float _toughness, Item _item, int min = -1, int max = -1);

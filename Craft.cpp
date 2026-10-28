@@ -1,4 +1,5 @@
 #include "Craft.hpp"
+#include "Global.hpp"
 
 
 
@@ -26,10 +27,10 @@ bool Craft_Manager::player_has_enough(const vector<Item> player_inventory, const
 }
 bool Craft_Manager::can_craft(vector<Item> player_inventory, Craft_item craft_item)
 {
-    const vector<Item> craft_items = craft_item.get_requiremed_items();
-    for(int i = 0; i < craft_items.size(); i++)
+    const vector<Item> _craft_items = craft_item.get_requiremed_items();
+    for(int i = 0; i < _craft_items.size(); i++)
     {
-        if(!player_has_enough(player_inventory, craft_items[i]))
+        if(!player_has_enough(player_inventory, _craft_items[i]))
         {
             return false;
         }
@@ -49,6 +50,30 @@ void Craft_Manager::craft(Player& player, Craft_item craft_item)
         }
     }
 
+}
+void Craft_Manager::load_crafts()
+{
+    vector<Item> temp_requirements;
+    Item temp_item_required = get_item_for_craft("rock");
+    temp_item_required.set_amount(5);
+    temp_requirements.push_back(temp_item_required);
+    
+    Item result = Item("test_item", "Test item", 1);
+    
+    craft_items.push_back(Craft_item(temp_requirements, result, "Damage"));
+    
+}
+Item Craft_Manager::get_item_for_craft(string item_id)
+{
+    for(int i = 0; i < item_patterns.size(); i++)
+    {
+        if(item_patterns[i].get_id() == item_id)
+        {
+            return item_patterns[i];
+        }
+    }
+    cout << "warning: not fount craft pattern item! Check for correct id!\n";
+    return item_patterns[0];
 }
 
 // craft item

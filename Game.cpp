@@ -1,5 +1,6 @@
 #include "Game.hpp"
 #include "Save.hpp"
+#include "Craft.hpp"
 
 
 void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, bool can_mine, int ticks_till_mine, int cycles_till_mine, Player load_player)
@@ -67,16 +68,22 @@ void Game::start()
     clear();
     cout << "Loading... \n";
     regenerate_recource();
-    cout << "Done!\n";
     play();
 }
 void Game::play()
 {
+    if(craft_items.size() == 0)
+    {
+        Craft_Manager cm;
+        cm.load_crafts();
+    }
+    cout << "Done!\n";
+    
     while(true)
     {
         srand(time(0));
         cout << "Select your action: \n";
-        const string options[] = {"Mine", "Wait", "Check", "Inventory", "Save"};
+        const string options[] = {"Mine", "Wait", "Check", "Inventory", "Craft", "Save"};
         display_options_horizontal(options);
         cout << "\n";
         prompt_choice();
@@ -110,6 +117,37 @@ void Game::play()
             player.display_inventory(); 
         }
         else if(get_choice() == "5")
+        {
+            for(int i = 0; i < craft_items.size(); i++)
+            {
+                cout << i+1 << ") " << craft_items[i].get_result().get_name() << "\n";
+            }
+            int option = 0;
+            while(true)
+            {
+                try
+                {
+                    prompt_choice();
+                    option = std::stoi(get_choice());
+                    option--;
+                    if(option < 0 || option >= craft_items.size())
+                    {
+                        cout << "Please choose the number from the list\n";
+                        continue;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+                catch(const std::exception& e)
+                {
+                    std::cerr << e.what() << '\n';
+                }
+            }
+            craft_items[option].craft(player, craft_items[option]);
+        }
+        else if(get_choice() == "6")
         {
             Save_manager save;
             save.save(*this);
