@@ -52,6 +52,7 @@ void Craft_Manager::craft(Player& player, Craft_item craft_item)
 }
 
 // craft item
+Craft_item::Craft_item(vector<Item> _craft_requirements, Item _result, string _type): craft_requirements(_craft_requirements), result(_result), type(_type) {}
 Item Craft_item::get_result()
 {
     return result;

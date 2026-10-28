@@ -1,6 +1,7 @@
 #include "Items.hpp"
 #include "Player.hpp"
 #include <vector>
+#include <string>
 
 using std::vector;
 
@@ -19,7 +20,9 @@ class Craft_item : Craft_Manager
     private:
         vector<Item> craft_requirements;
         Item result;
+        string type;
     public:
+        Craft_item(vector<Item> _craft_requirements, Item _result, string _type);
         Item get_result();
         vector<Item> get_requiremed_items();
 };
