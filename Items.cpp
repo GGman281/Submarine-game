@@ -17,11 +17,6 @@ string Item::get_id() const
 };
 void Item::set_amount(int _amount)
 {
-    if(_amount == 0)
-    {
-        this->~Item();
-        return;
-    }  
     amount = _amount;
 };
 string Item::get_name()
