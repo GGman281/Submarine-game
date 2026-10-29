@@ -24,8 +24,15 @@ class Craft_item : public Craft_Manager
         vector<Item> craft_requirements;
         Item result;
         string type;
+        string subtype;
+        int value = 0;
+        int amount = -1;
     public:
-        Craft_item(vector<Item> _craft_requirements, Item _result, string _type);
+        Craft_item(vector<Item> _craft_requirements, Item _result, string _type, int value, int _amount = -1);
+        ~Craft_item();
         Item get_result();
         vector<Item> get_requiremed_items();
+        int get_amount();
+        void lower_amount();
+        
 };

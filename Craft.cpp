@@ -47,6 +47,21 @@ void Craft_Manager::craft(Player& player, Craft_item craft_item)
         {
             player.lower_inventory_item_amount(craft_item.get_requiremed_items()[j].get_id(), craft_item.get_requiremed_items()[j].get_amount());
             player.set_item(craft_item.get_result());
+            if(craft_item.get_amount() != -1)
+            {
+                craft_item.lower_amount();
+            }
+            if(craft_item.get_amount() == 0)
+            {
+                for(int i = 0; i < craft_items.size(); i++)
+                {
+                    if(craft_items[i].get_result().get_id() == craft_item.get_result().get_id())
+                    {
+                        craft_items[i].~Craft_item();
+                        craft_items.erase(craft_items.begin() + i, craft_items.begin() + i+1);
+                    }
+                }
+            }
         }
     }
     
@@ -58,10 +73,8 @@ void Craft_Manager::load_crafts()
     Item temp_item_required = get_item_for_craft("rock");
     temp_item_required.set_amount(5);
     temp_requirements.push_back(temp_item_required);
-    
     Item result = Item("test_item", "Test item", 1);
-    
-    craft_items.push_back(Craft_item(temp_requirements, result, "Damage"));
+    craft_items.push_back(Craft_item(temp_requirements, result, "Damage", 1, 3));
     
 }
 Item Craft_Manager::get_item_for_craft(string item_id)
@@ -73,12 +86,14 @@ Item Craft_Manager::get_item_for_craft(string item_id)
             return item_patterns[i];
         }
     }
-    cout << "warning: not fount craft pattern item! Check for correct id!\n";
+    cout << "Warning: not fount craft pattern item! Check for correct id!\n";
     return item_patterns[0];
 }
 
 // craft item
-Craft_item::Craft_item(vector<Item> _craft_requirements, Item _result, string _type): craft_requirements(_craft_requirements), result(_result), type(_type) {}
+Craft_item::Craft_item(vector<Item> _craft_requirements, Item _result, string _type, int _value, int _amount): craft_requirements(_craft_requirements), result(_result), type(_type), value(_value), amount(_amount) {}
+Craft_item::~Craft_item(){};
+
 Item Craft_item::get_result()
 {
     return result;
@@ -86,4 +101,12 @@ Item Craft_item::get_result()
 vector<Item> Craft_item::get_requiremed_items()
 {
     return craft_requirements;
+}
+int Craft_item::get_amount()
+{
+    return amount;
+}
+void Craft_item::lower_amount()
+{
+    amount--;
 }
