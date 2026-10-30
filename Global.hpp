@@ -21,6 +21,13 @@ const vector<Item> item_patterns =
 
 extern vector<Craft_item> craft_items;
 
+const string craft_items_buff_type[] = 
+{
+    "Damage",
+    "Mining speed"
+};
+
+
 const vector<Recource> recource_patterns = 
 { // Recource(string _id, string _name, float _hp, float _toughness, Item _item, int min = -1, int max = -1);
     Recource("stone", "Stone vein", 10, 1, item_patterns[0], 1, 5),
