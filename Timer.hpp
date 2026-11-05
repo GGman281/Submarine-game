@@ -12,4 +12,11 @@ class Timer
         int ticks_left = 0;
         string name;
         bool repeat = false;
+    public:
+        void tick();
+        int get_ticks_left();
+        string get_name();
+        Timer(int ticks, string _name, bool _repeat): ticks_left(ticks), name(_name), repeat(_repeat) {};
+        Timer(int ticks, string _name): ticks_left(ticks), name(_name) {};
+        ~Timer();
 };
