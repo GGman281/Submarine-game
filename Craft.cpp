@@ -79,7 +79,7 @@ void Craft_Manager::load_crafts()
     temp_requirements.push_back(temp_item_required);
     Item result = Item("Damage upgrade", "damage_upg", 1);
     craft_items.push_back(Craft_item(temp_requirements, result, craft_items_buff_type[0], 1, 3));
-    
+    // Todo: more crafts
 }
 Item Craft_Manager::get_item_for_craft(string item_id)
 {

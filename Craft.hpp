@@ -8,6 +8,9 @@ using std::vector;
 
 class Craft_item;
 
+// Todo: Separate upgrades and other crafts
+// Todo: optimize code or at least improve its readability
+
 class Craft_Manager
 {
     public:
@@ -35,5 +38,4 @@ class Craft_item : public Craft_Manager
         void lower_amount();
         string get_craft_type();
         int get_buff_amount();
-        
 };
