@@ -3,6 +3,7 @@
 
 
 vector<Craft_item> craft_items;
+vector<Timer> timers;
 
 void display_options_horizontal(vector<string> options, vector<string> non_standard_characters)
 {

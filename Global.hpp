@@ -5,6 +5,7 @@
 #include "Items.hpp"
 #include "Recources.hpp"
 #include "Craft.hpp"
+#include "Timer.hpp"
 
 using std::cout;
 using std::vector;
@@ -20,6 +21,7 @@ const vector<Item> item_patterns =
 };
 
 extern vector<Craft_item> craft_items;
+extern vector<Timer> timers;
 
 const string craft_items_buff_type[] = 
 {
