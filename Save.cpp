@@ -44,8 +44,8 @@ void Save_manager::save(Game game)
     {
         add_property("can_mine", "false", save_stream);
     }
-    add_property("next_mine_ticks", to_string(game.get_mining_tick()), save_stream);
-    add_property("next_mine_cycles", to_string(game.get_mining_cycle()), save_stream);
+    //add_property("next_mine_ticks", to_string(game.get_mining_tick()), save_stream);
+    //add_property("next_mine_cycles", to_string(game.get_mining_cycle()), save_stream);
     save_stream << "}";
     
     

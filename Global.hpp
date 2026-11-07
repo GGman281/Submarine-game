@@ -11,6 +11,7 @@ using std::cout;
 using std::vector;
 using std::string;
 
+extern Timer error_timer_not_found;
 
 const vector<Item> item_patterns = 
 {

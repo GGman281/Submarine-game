@@ -60,9 +60,8 @@ class Game
         
         int get_tick();
         int get_cycle();
-        int get_mining_tick();
-        int get_mining_cycle();
         
+        Timer& get_mining_timer();
         
         string get_choice();
         

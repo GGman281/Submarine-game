@@ -1,6 +1,6 @@
 #include "Global.hpp"
 
-
+Timer error_timer_not_found = Timer(0, "notfound");
 
 vector<Craft_item> craft_items;
 vector<Timer> timers;

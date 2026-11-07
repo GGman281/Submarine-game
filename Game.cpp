@@ -8,6 +8,7 @@ void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, bo
     tick = time_ticks;
     cycle = time_cycles;
     current_recource = load_recource;
+    //TODO: refactor for timers
     mining = can_mine;
     mining_available_in_ticks = ticks_till_mine;
     mining_available_in_cycles = cycles_till_mine;
@@ -88,15 +89,17 @@ void Game::play()
         cout << "\n";
         prompt_choice();
         clear();
-        if(mining_available_in_ticks != 0 || mining_available_in_cycles != 0)
+        if(!can_mine())
         {
-            cout << "Ticks until mining complete: " << mining_available_in_ticks << "\n";
-            cout << "Cycles until mining complete: " << mining_available_in_cycles << "\n";
+            int cycles_of_mining_left = floor(get_mining_timer().get_ticks_left()/TICKS_PER_CYCLE);
+            int ticks_of_mining_left = get_mining_timer().get_ticks_left() - TICKS_PER_CYCLE * cycles_of_mining_left;
+            
+            cout << "\nStill mining... \n";
+            cout << "Ticks of mining left: " << ticks_of_mining_left << "\n";
+            cout << "Cycles of mining left: " << cycles_of_mining_left << "\n\n";
         }
-        else
-        {
-            cout << "Use \"Mine\" option to finish up mining process" << "\n";
-        }
+        
+        cout << "Action: ";
         if(get_choice() == "1")
         {
             cout << "Mine\n";
@@ -110,14 +113,17 @@ void Game::play()
         }
         else if(get_choice() == "3")
         {
+            cout << "Check vein: \n";
             check_vein();
         }
         else if(get_choice() == "4")
         {
+            cout << "Inventory: \n";
             player.display_inventory(); 
         }
         else if(get_choice() == "5")
         {
+            cout << "Craft: \n";
             for(int i = 0; i < craft_items.size(); i++)
             {
                 cout << i+1 << ") " << craft_items[i].get_result().get_name() << "\n";
@@ -149,12 +155,13 @@ void Game::play()
         }
         else if(get_choice() == "6")
         {
+            cout << "Save: \n";
             Save_manager save;
             save.save(*this);
         }
         else
         {
-            cout << "wrong input\n";
+            cout << "None. Wrong input\n";
         }
     }
     
@@ -162,27 +169,29 @@ void Game::play()
 }
 void Game::mine()
 {
-    if(mining)
+    if(!timer_exists("mining"))
     {
-        if(mining_available_in_cycles == 0 && mining_available_in_ticks == 0)
-        {
-            cout << "Mined. Durability decreased! \n";
-            current_recource.damage_recource(player.get_damage());
-            mining = false;
-            if(current_recource.get_hp() == 0)
-            {
-                current_recource.recource_destroyed();
-                regenerate_recource();
-            }
-        }
+        cout << "Mining available! \n";
+        Timer mining_timer(current_recource.get_max_hp(), "mining");
+        timers.push_back(mining_timer);
+        return;
     }
-    else
+    
+    if(can_mine())
     {
-        int all_ticks = current_recource.get_max_hp();
-        mining_available_in_cycles = floor(all_ticks/TICKS_PER_CYCLE);
-        mining_available_in_ticks = all_ticks - (mining_available_in_cycles*TICKS_PER_CYCLE);
-        mining = true;
+        cout << "Mined. Durability decreased! \n";
+        current_recource.damage_recource(player.get_damage());
+        get_mining_timer().set_time(current_recource.get_max_hp());
+        get_mining_timer().reset();
     }
+    if(current_recource.get_hp() == 0)
+    {
+        current_recource.recource_destroyed();
+        regenerate_recource();
+        get_mining_timer().set_time(current_recource.get_max_hp());
+        get_mining_timer().reset();
+    }
+    
 }
 void Game::regenerate_recource()
 {
@@ -200,21 +209,14 @@ void Game::check_vein()
 void Game::wait(int time_tick)
 {
     add_tick(time_tick);
-    if(mining_available_in_ticks != 0)
+    if(timers.size() == 0)
     {
-        mining_available_in_ticks -= time_tick;
-        
-    }
-    
-    if(mining_available_in_ticks <= 0 && mining_available_in_cycles != 0)
-    {
-        mining_available_in_cycles -= 1;
-        mining_available_in_ticks += TICKS_PER_CYCLE;
         return;
     }
-    else if(mining_available_in_ticks < 0 && mining_available_in_cycles == 0)
+    
+    for(int i = 0; i < timers.size(); i++)
     {
-        mining_available_in_ticks = 0;
+        timers[i].tick();
     }
 }
 void Game::add_tick(int amount)
@@ -232,10 +234,9 @@ void Game::show_time()
     cout << "Current tick: " << tick << "/" << TICKS_PER_CYCLE << "\n";
     cout << "Current cycle: " << cycle << "\n";
 }
-Game::Game() : current_recource(recource_patterns[0])
-{
-    
-}
+
+Game::Game() : current_recource(recource_patterns[0]) {}
+
 bool Game::timer_exists(const string name)
 {
     if(timers.size() == 0)
@@ -253,8 +254,28 @@ bool Game::timer_exists(const string name)
     return false;
 }
 bool Game::can_mine()
+{    
+    Timer mining_timer = get_mining_timer();
+    if(mining_timer.get_name() == "notfound")
+    {
+        return false;
+    }
+    if(mining_timer.get_ticks_left() > 0)
+    {
+        return false;
+    }
+    return true;
+}
+Timer& Game::get_mining_timer()
 {
-    return mining;
+    for(int i = 0; i < timers.size() ; i++)
+    {
+        if(timers[i].get_name() == "mining")
+        {
+            return timers[i];
+        }
+    }
+    return error_timer_not_found;
 }
 string Game::get_choice()
 {
@@ -267,14 +288,6 @@ int Game::get_tick()
 int Game::get_cycle()
 {
     return cycle;
-}
-int Game::get_mining_tick()
-{
-    return mining_available_in_ticks;
-}
-int Game::get_mining_cycle()
-{
-    return mining_available_in_cycles;
 }
 Recource Game::get_current_recource()
 {

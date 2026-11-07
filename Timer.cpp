@@ -2,11 +2,22 @@
 
 void Timer::tick()
 {
-    ticks_left--;
-    if(ticks_left <= 0)
+    if(ticks_left > 0)
     {
-        this->~Timer();
+        ticks_left--;
     }
+    else if(repeat)
+    {
+        reset();
+    }
+}
+void Timer::set_time(unsigned int time)
+{
+    max_ticks = time;
+}
+void Timer::reset()
+{
+    ticks_left = max_ticks;
 }
 int Timer::get_ticks_left() {return ticks_left;};
 string Timer::get_name() {return name;};
