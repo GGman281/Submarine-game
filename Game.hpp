@@ -55,12 +55,14 @@ class Game
         void check_vein();
         void regenerate_recource();
         
+        bool timer_exists(const string name);
         bool can_mine();
         
         int get_tick();
         int get_cycle();
         int get_mining_tick();
         int get_mining_cycle();
+        
         
         string get_choice();
         

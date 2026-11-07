@@ -236,6 +236,22 @@ Game::Game() : current_recource(recource_patterns[0])
 {
     
 }
+bool Game::timer_exists(const string name)
+{
+    if(timers.size() == 0)
+    {
+        return false;
+    }
+    
+    for(int i = 0; i < timers.size(); i++)
+    {
+        if(timers[i].get_name() == name)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 bool Game::can_mine()
 {
     return mining;
