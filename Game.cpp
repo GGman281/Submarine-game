@@ -152,9 +152,10 @@ void Game::play()
         }
         else if(get_choice() == "6")
         {
-            cout << "Save: \n";
+            cout << "Save.\n";
             Save_manager save;
             save.save(*this);
+            cout << "Game saved.\n";
         }
         else
         {

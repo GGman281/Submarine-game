@@ -207,7 +207,7 @@ Game Save_manager::load()
                 string name;
                 bool repeat = false;
                 
-                cout << "Getting timer: " << get_attribute(save_text) << ": ";
+                cout << "Getting timer: " << get_attribute(save_text) << ":\n";
                 vector<string> property_values; // time_left, time_max, name, repeat
                 while(save_text[0] != '}')
                 {
