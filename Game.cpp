@@ -3,15 +3,12 @@
 #include "Craft.hpp"
 
 
-void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, bool can_mine, int ticks_till_mine, int cycles_till_mine, Player load_player)
+void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player)
 {
     tick = time_ticks;
     cycle = time_cycles;
     current_recource = load_recource;
-    //TODO: refactor for timers
-    mining = can_mine;
-    mining_available_in_ticks = ticks_till_mine;
-    mining_available_in_cycles = cycles_till_mine;
+    timers = load_timers;
     player = load_player;
 }
 

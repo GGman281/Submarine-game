@@ -3,6 +3,7 @@
 #include "Recources.hpp"
 #include "Player.hpp"
 #include "Items.hpp"
+#include "Timer.hpp"
 
 void Save_manager::save(Game game)
 {
@@ -166,9 +167,7 @@ Game Save_manager::load()
     string game_current_recource_id = "";
     float game_current_recource_hp = 0;
     
-    bool can_mine = false;
-    int ticks_till_mine = 0;
-    int cycles_till_mine = 0;
+    vector<Timer> load_timers;
     
     Player load_player;
     
@@ -198,22 +197,40 @@ Game Save_manager::load()
             game_current_recource_id = property_values[0];
             game_current_recource_hp = std::stof(property_values[1]);
         }
-        else if(attribute == "mining")
+        else if(attribute == "timers")
         {
-            vector<string> property_values; // can_mine, next_mine_ticks, next_mine_cycles
+            
             while(save_text[0] != '}')
             {
-                cout << "Getting " << get_property_name(save_text) << "\n";
-                property_values.push_back(get_property_value(save_text));
+                int ticks_left = 0;
+                int max_ticks = 0;
+                string name;
+                bool repeat = false;
+                
+                cout << "Getting timer: " << get_attribute(save_text) << ": ";
+                vector<string> property_values; // time_left, time_max, name, repeat
+                while(save_text[0] != '}')
+                {
+                    cout << "Getting " << get_property_name(save_text) << "\n";
+                    property_values.push_back(get_property_value(save_text));
+                }
+                
+                ticks_left = std::stoi(property_values[0]);
+                max_ticks = std::stoi(property_values[1]);
+                name = property_values[2];
+                if(property_values[3] == "1")
+                {
+                    repeat = true;
+                }
+                
+                Timer temp_timer(ticks_left, name, repeat);
+                temp_timer.set_time(max_ticks);
+                
+                load_timers.push_back(temp_timer);
+                
+                save_text.erase(0, 1); // remove timer's }
             }
-            
-            if(property_values[0] == "true")
-            {
-                can_mine = true;
-            }
-            
-            ticks_till_mine = std::stoi(property_values[1]);
-            cycles_till_mine = std::stoi(property_values[2]);
+            save_text.erase(0, 1);
         }
         else if(attribute == "inventory")
         {
@@ -259,7 +276,7 @@ Game Save_manager::load()
     load_current_recource.set_player(&load_player);
     
     Game loaded_game;
-    loaded_game.load_game(game_tick, game_cycle, load_current_recource, can_mine, ticks_till_mine, cycles_till_mine, load_player);
+    loaded_game.load_game(game_tick, game_cycle, load_current_recource, load_timers, load_player);
     
     return loaded_game;
 }

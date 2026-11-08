@@ -32,9 +32,7 @@ class Game
         
         Recource load_recource,
         
-        bool can_mine, 
-        int ticks_till_mine,
-        int cycles_till_mine,
+        vector<Timer> load_timers,
         
         Player load_player);
     
