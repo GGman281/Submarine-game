@@ -21,9 +21,6 @@ class Game
         Player player;
         int tick = 0;
         int cycle = 0;
-        int mining_available_in_ticks = 0;
-        int mining_available_in_cycles = 0;
-        bool mining = false;
         
         const int TICKS_PER_CYCLE = 20;
     public:
