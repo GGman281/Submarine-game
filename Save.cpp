@@ -34,18 +34,21 @@ void Save_manager::save(Game game)
     add_property("health", to_string(game.get_current_recource().get_hp()), save_stream);
     save_stream << "}";
     
-    // mining: [ mining{can_mine"true/false",next_mine_ticks"ticks",next_mine_cycles"cycles"}]
-    add_attribute("mining", save_stream);
-    if(game.can_mine())
+    // timers: [ timers{timer_name{amount_of_ticks"ticks left",max_ticks"max ticks",name"name",repeat"repeat}]
+    add_attribute("timers", save_stream);
+    for(int i = 0; i < timers.size(); i++)
     {
-        add_property("can_mine", "true", save_stream);
+        if(timers[i].get_name() == "notfound")
+        {
+            continue;
+        }
+        add_attribute(timers[i].get_name(), save_stream);
+        add_property("amount_of_ticks", to_string(timers[i].get_ticks_left()), save_stream);
+        add_property("max_ticks", to_string(timers[i].get_max_ticks()), save_stream);
+        add_property("name", timers[i].get_name(), save_stream);
+        add_property("repeat", to_string(timers[i].get_repeat()), save_stream);
+        save_stream << "}";
     }
-    else
-    {
-        add_property("can_mine", "false", save_stream);
-    }
-    //add_property("next_mine_ticks", to_string(game.get_mining_tick()), save_stream);
-    //add_property("next_mine_cycles", to_string(game.get_mining_cycle()), save_stream);
     save_stream << "}";
     
     

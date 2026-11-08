@@ -18,7 +18,9 @@ class Timer
         void set_time(unsigned int time);
         void reset();
         int get_ticks_left();
+        int get_max_ticks();
         string get_name();
+        bool get_repeat();
         Timer(int ticks, string _name, bool _repeat): ticks_left(ticks), max_ticks(ticks), name(_name), repeat(_repeat) {};
         Timer(int ticks, string _name): ticks_left(ticks), max_ticks(ticks), name(_name) {};
         ~Timer();

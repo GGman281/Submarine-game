@@ -19,7 +19,10 @@ void Timer::reset()
 {
     ticks_left = max_ticks;
 }
+
 int Timer::get_ticks_left() {return ticks_left;};
+int Timer::get_max_ticks() {return max_ticks;};
 string Timer::get_name() {return name;};
+bool Timer::get_repeat() {return repeat;};
 
 Timer::~Timer(){};
