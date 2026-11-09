@@ -24,30 +24,23 @@ class Game
         
         const int TICKS_PER_CYCLE = 20;
     public:
-        Game();
-        void load_game(
-        
-        int time_ticks,
-        int time_cycles,    
-        
-        Recource load_recource,
-        
-        vector<Timer> load_timers,
-        
-        Player load_player);
-    
+        //Game interaction related
         void Welcome();
-        void set_choice(string choice);
-        void choice_error();
-        void prompt_choice();
-        void tutorial_options(string answer);
-        void add_tick(int amount);
-        void show_time();
         void start();
         void play();
         void mine();
         void wait(int time_tick);
         void check_vein();
+        void tutorial_options(string answer);
+        
+        // Game engine related
+        Game();
+        void load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player);
+        void set_choice(string choice);
+        void choice_error();
+        void prompt_choice();
+        void add_tick(int amount);
+        void show_time();
         void regenerate_recource();
         
         bool timer_exists(const string name);

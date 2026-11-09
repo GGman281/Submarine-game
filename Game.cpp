@@ -3,16 +3,8 @@
 #include "Craft.hpp"
 
 
-void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player)
-{
-    tick = time_ticks;
-    cycle = time_cycles;
-    current_recource = load_recource;
-    timers = load_timers;
-    player = load_player;
-}
 
-
+// Game interaction functions
 void Game::Welcome()
 {
     cout << "Welcome to the submarine game. Would you like a tutorial?\n";
@@ -20,46 +12,6 @@ void Game::Welcome()
     display_options_horizontal(choices_text);
     cout << "\n";
 }   
-void Game::set_choice(string choice)
-{
-    if(choice.length() == 0)
-    {
-        cout << choice;
-        choice_error();
-        return;
-    }
-    current_choice = choice;
-}
-void Game::choice_error()
-{
-    cout << "Choice error!";
-}
-void Game::prompt_choice()
-{
-    cout << "Your answer: ";
-    string temp_answer = "";
-    cin >> temp_answer;
-    set_choice(temp_answer);
-}
-void Game::tutorial_options(string answer)
-{
-    if(answer == "2")
-    {
-        cout << "Proceeding...\n";
-        return;
-    }
-    else if (answer == "1")
-    {
-        cout << "Tutorial placeholder";
-        //TODO
-        return;
-    }
-    else
-    {
-        cout << answer;
-        choice_error();
-    }
-}
 void Game::start()
 {
     srand(time(0));
@@ -191,19 +143,6 @@ void Game::mine()
     }
     
 }
-void Game::regenerate_recource()
-{
-    current_recource = recource_patterns[rand() % recource_patterns.size()];
-    current_recource.set_player(&player);
-}
-void Game::check_vein()
-{
-    cout << "Vein: ";
-    cout << "\nName: " << current_recource.get_name();
-    cout << "\nDurability: " << current_recource.get_hp();
-    cout << "\nToughness: " << current_recource.get_toughness();
-    cout << "\n";
-}
 void Game::wait(int time_tick)
 {
     add_tick(time_tick);
@@ -216,6 +155,68 @@ void Game::wait(int time_tick)
     {
         timers[i].tick();
     }
+}
+void Game::check_vein()
+{
+    cout << "Vein: ";
+    cout << "\nName: " << current_recource.get_name();
+    cout << "\nDurability: " << current_recource.get_hp();
+    cout << "\nToughness: " << current_recource.get_toughness();
+    cout << "\n";
+}
+void Game::tutorial_options(string answer)
+{
+    if(answer == "2")
+    {
+        cout << "Proceeding...\n";
+        return;
+    }
+    else if (answer == "1")
+    {
+        cout << "Tutorial placeholder";
+        //TODO
+        return;
+    }
+    else
+    {
+        cout << answer;
+        choice_error();
+    }
+}
+
+
+
+
+// Game engine related
+Game::Game() : current_recource(recource_patterns[0]) {}
+void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player)
+{
+    tick = time_ticks;
+    cycle = time_cycles;
+    current_recource = load_recource;
+    timers = load_timers;
+    player = load_player;
+}
+void Game::set_choice(string choice)
+{
+    if(choice.length() == 0)
+    {
+        cout << choice;
+        choice_error();
+        return;
+    }
+    current_choice = choice;
+}
+void Game::choice_error()
+{
+    cout << "Choice error!";
+}
+void Game::prompt_choice()
+{
+    cout << "Your answer: ";
+    string temp_answer = "";
+    cin >> temp_answer;
+    set_choice(temp_answer);
 }
 void Game::add_tick(int amount)
 {
@@ -232,8 +233,11 @@ void Game::show_time()
     cout << "Current tick: " << tick << "/" << TICKS_PER_CYCLE << "\n";
     cout << "Current cycle: " << cycle << "\n";
 }
-
-Game::Game() : current_recource(recource_patterns[0]) {}
+void Game::regenerate_recource()
+{
+    current_recource = recource_patterns[rand() % recource_patterns.size()];
+    current_recource.set_player(&player);
+}
 
 bool Game::timer_exists(const string name)
 {
@@ -264,6 +268,16 @@ bool Game::can_mine()
     }
     return true;
 }
+
+int Game::get_tick()
+{
+    return tick;
+}
+int Game::get_cycle()
+{
+    return cycle;
+}
+
 Timer& Game::get_mining_timer()
 {
     for(int i = 0; i < timers.size() ; i++)
@@ -275,22 +289,17 @@ Timer& Game::get_mining_timer()
     }
     return error_timer_not_found;
 }
+
 string Game::get_choice()
 {
     return current_choice;
 }
-int Game::get_tick()
-{
-    return tick;
-}
-int Game::get_cycle()
-{
-    return cycle;
-}
+
 Recource Game::get_current_recource()
 {
     return current_recource;
 }
+
 Player Game::get_player()
 {
     return player;
