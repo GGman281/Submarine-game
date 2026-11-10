@@ -2,15 +2,6 @@
 #include "Global.hpp"
 
 
-void Menu::set_choice(string user_choice)
-{
-    if(user_choice.length() == 0)
-    {
-        choice_error();
-        return;
-    }
-    choice = user_choice;
-};
 void Menu::welcome()
 {
     cout << "Welcome to submarine game\n";
@@ -28,6 +19,15 @@ void Menu::get_answer()
     cin >> temp_str;
     set_choice(temp_str);
 };
+void Menu::set_choice(string user_choice)
+{
+    if(user_choice.length() == 0)
+    {
+        choice_error();
+        return;
+    }
+    choice = user_choice;
+};
 void Menu::choice_error()
 {
     cout << "Choice error!";
@@ -36,6 +36,4 @@ string Menu::get_choice()
 {
     return choice; 
 };
-
 Menu::~Menu(){};
-

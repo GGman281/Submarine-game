@@ -13,11 +13,11 @@ class Menu
     private:
         string choice;
     public:
-        void set_choice(string user_choice);
-        void prompt_menu_choice();
         void welcome();
-        void choice_error();
+        void prompt_menu_choice();
         void get_answer();
+        void set_choice(string user_choice);
+        void choice_error();
         string get_choice();
         ~Menu();
 };
