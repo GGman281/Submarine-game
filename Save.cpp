@@ -5,6 +5,9 @@
 #include "Items.hpp"
 #include "Timer.hpp"
 
+
+
+// save-related functions
 void Save_manager::save(Game game)
 {
     string temp_save_name = "save";
@@ -35,7 +38,7 @@ void Save_manager::save(Game game)
     add_property("health", to_string(game.get_current_recource().get_hp()), save_stream);
     save_stream << "}";
     
-    // timers: [ timers{timer_name{amount_of_ticks"ticks left",max_ticks"max ticks",name"name",repeat"repeat}]
+    // timers: [ timers{timer_name{amount_of_ticks"ticks left",max_ticks"max ticks",name"name",repeat"repeat}}  ]
     add_attribute("timers", save_stream);
     for(int i = 0; i < timers.size(); i++)
     {
@@ -69,7 +72,17 @@ void Save_manager::save(Game game)
     
     save_stream.close();
 }
-
+bool Save_manager::file_is_empty(const string filename)
+{
+    fstream file_check_stream("Saves/" + filename + ".txt", std::ios::in);
+    string temp;
+    if (getline(file_check_stream, temp))
+    {
+        return false;
+    }
+    file_check_stream.close();
+    return true;
+}
 void Save_manager::add_attribute(const string name, fstream& file)
 {
     file << name + "{";
@@ -82,27 +95,14 @@ void Save_manager::add_property(const string value, fstream& file)
 {
     file << "\"" + value + "\"";
 }
-bool Save_manager::file_is_empty(const string filename)
-{
-    fstream file_check_stream("Saves/" + filename + ".txt", std::ios::in);
-    string temp;
-    if (getline(file_check_stream, temp))
-    {
-        return false;
-    }
-    file_check_stream.close();
-    return true;
-}
 
 
 
 
 
+// load-related functions
 Game Save_manager::load()
 {
-    //Dummy code, filename will be chosen by user
-    
-    
     directory_iterator dir("Saves/");
     vector<string> save_files;
     for(const directory_entry& entry : dir)
