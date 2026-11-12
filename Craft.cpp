@@ -4,38 +4,15 @@
 
 
 // craft manager
-bool Craft_Manager::player_has_enough(const vector<Item> player_inventory, const Item item_requirement)
+void Craft_Manager::load_crafts()
 {
-    for(int i = 0; i < player_inventory.size(); i++)
-    {
-        if(player_inventory[i].get_id() != item_requirement.get_id())
-        {
-            continue;
-        }
-        
-        if(player_inventory[i].get_amount() >= item_requirement.get_amount())
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-    
-    return false;
-}
-bool Craft_Manager::can_craft(vector<Item> player_inventory, Craft_item craft_item)
-{
-    const vector<Item> _craft_items = craft_item.get_requiremed_items();
-    for(int i = 0; i < _craft_items.size(); i++)
-    {
-        if(!player_has_enough(player_inventory, _craft_items[i]))
-        {
-            return false;
-        }
-    }
-    return true;
+    vector<Item> temp_requirements;
+    Item temp_item_required = get_item_for_craft("rock");
+    temp_item_required.set_amount(5);
+    temp_requirements.push_back(temp_item_required);
+    Item result = Item("Damage upgrade", "damage_upg", 1);
+    craft_items.push_back(Craft_item(temp_requirements, result, craft_items_buff_type[0], 1, 3));
+    // Todo: more crafts
 }
 void Craft_Manager::craft(Player& player, Craft_item craft_item)
 {
@@ -71,15 +48,38 @@ void Craft_Manager::craft(Player& player, Craft_item craft_item)
         }
     }
 }
-void Craft_Manager::load_crafts()
+bool Craft_Manager::can_craft(vector<Item> player_inventory, Craft_item craft_item)
 {
-    vector<Item> temp_requirements;
-    Item temp_item_required = get_item_for_craft("rock");
-    temp_item_required.set_amount(5);
-    temp_requirements.push_back(temp_item_required);
-    Item result = Item("Damage upgrade", "damage_upg", 1);
-    craft_items.push_back(Craft_item(temp_requirements, result, craft_items_buff_type[0], 1, 3));
-    // Todo: more crafts
+    const vector<Item> _craft_items = craft_item.get_requiremed_items();
+    for(int i = 0; i < _craft_items.size(); i++)
+    {
+        if(!player_has_enough(player_inventory, _craft_items[i]))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+bool Craft_Manager::player_has_enough(const vector<Item> player_inventory, const Item item_requirement)
+{
+    for(int i = 0; i < player_inventory.size(); i++)
+    {
+        if(player_inventory[i].get_id() != item_requirement.get_id())
+        {
+            continue;
+        }
+        
+        if(player_inventory[i].get_amount() >= item_requirement.get_amount())
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    
+    return false;
 }
 Item Craft_Manager::get_item_for_craft(string item_id)
 {
