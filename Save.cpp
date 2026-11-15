@@ -222,7 +222,6 @@ Game Save_manager::load()
                 {
                     repeat = true;
                 }
-                
                 Timer temp_timer(ticks_left, name, repeat);
                 temp_timer.set_time(max_ticks);
                 
@@ -230,7 +229,6 @@ Game Save_manager::load()
                 
                 save_text.erase(0, 1); // remove timer's }
             }
-            save_text.erase(0, 1);
         }
         else if(attribute == "inventory")
         {
@@ -256,6 +254,10 @@ Game Save_manager::load()
                     }
                 }
             }
+        }
+        else
+        {
+            cout << "couldn't fetch attribute: " << attribute << "\n";
         }
         // remove the lastest "}" 
         save_text.erase(0, 1);
