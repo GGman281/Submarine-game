@@ -11,42 +11,52 @@ void Craft_Manager::load_crafts()
     temp_item_required.set_amount(5);
     temp_requirements.push_back(temp_item_required);
     Item result = Item("Damage upgrade", "damage_upg", 1);
-    craft_items.push_back(Craft_item(temp_requirements, result, craft_items_buff_type[0], 1, 3));
+    craft_items.push_back(Craft_item(temp_requirements, result, craft_items_buff_type[0], 1, 3, 10));
     // Todo: more crafts
 }
-void Craft_Manager::craft(Player& player, Craft_item craft_item)
+void Craft_Manager::start_craft(Player& player, Craft_item craft_item)
 {
     vector<Item> player_items = player.get_inventory();
     
-    if(can_craft(player_items, craft_item))
+    if(!can_craft(player_items, craft_item))
+    { 
+        return;
+    }
+    
+    if(craft_item.get_amount() != -1)
     {
-        if(craft_item.get_amount() != -1)
+        craft_item.lower_amount();
+    }
+    
+    if(craft_item.get_amount() == 0)
+    {
+        for(int i = 0; i < craft_items.size(); i++)
         {
-            craft_item.lower_amount();
-        }
-        if(craft_item.get_amount() == 0)
-        {
-            for(int i = 0; i < craft_items.size(); i++)
+            if(craft_items[i].get_result().get_id() == craft_item.get_result().get_id())
             {
-                if(craft_items[i].get_result().get_id() == craft_item.get_result().get_id())
-                {
-                    craft_items[i].~Craft_item();
-                    craft_items.erase(craft_items.begin() + i);
-                }
+                craft_items[i].~Craft_item();
+                craft_items.erase(craft_items.begin() + i);
             }
         }
-        
-        if(craft_item.get_craft_type() == craft_items_buff_type[0]) // Damage
-        {
-            player.set_damage(player.get_damage() + craft_item.get_buff_amount());
-        }
-        
-        for(int j = 0; j < craft_item.get_requiremed_items().size(); j++)
-        {
-            player.lower_inventory_item_amount(craft_item.get_requiremed_items()[j].get_id(), craft_item.get_requiremed_items()[j].get_amount());
-            player.set_item(craft_item.get_result());
-        }
     }
+    
+    
+    for(int j = 0; j < craft_item.get_requiremed_items().size(); j++)
+    {
+        player.lower_inventory_item_amount(craft_item.get_requiremed_items()[j].get_id(), craft_item.get_requiremed_items()[j].get_amount());
+    }
+    
+    
+    
+    craft_timers.push_back(Active_craft_timer(craft_item));
+}
+void Craft_Manager::craft(Player& player, Craft_item& craft_item)
+{
+    if(craft_item.get_craft_type() == craft_items_buff_type[0]) // Damage
+    {
+        player.set_damage(player.get_damage() + craft_item.get_buff_amount());
+    }
+    player.set_item(craft_item.get_result());
 }
 bool Craft_Manager::can_craft(vector<Item> player_inventory, Craft_item craft_item)
 {
@@ -95,7 +105,7 @@ Item Craft_Manager::get_item_for_craft(string item_id)
 }
 
 // craft item
-Craft_item::Craft_item(vector<Item> _craft_requirements, Item _result, string _type, int _value, int _amount): craft_requirements(_craft_requirements), result(_result), type(_type), value(_value), amount(_amount) {}
+Craft_item::Craft_item(vector<Item> _craft_requirements, Item _result, string _type, int _value, int _amount, unsigned int _craft_time): craft_requirements(_craft_requirements), result(_result), type(_type), value(_value), amount(_amount), craft_time(_craft_time) {}
 Craft_item::~Craft_item(){};
 
 Item Craft_item::get_result()
@@ -121,4 +131,8 @@ string Craft_item::get_craft_type()
 int Craft_item::get_buff_amount()
 {
     return amount;
+}
+int Craft_item::get_craft_time()
+{
+    return craft_time;
 }

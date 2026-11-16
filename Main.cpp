@@ -14,12 +14,14 @@ namespace filesystem = std::filesystem;
 
 int main()
 {
+    
     Menu main_menu_instance;
     while(main_menu_instance.get_choice() != "4")
     {
         main_menu_instance.welcome();
         main_menu_instance.get_answer();
         clear();
+        
         if(main_menu_instance.get_choice() == "1")
         {
             main_menu_instance.~Menu();

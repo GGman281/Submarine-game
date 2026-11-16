@@ -13,6 +13,7 @@ using std::string;
 
 extern Timer error_timer_not_found;
 
+
 const vector<Item> item_patterns = 
 {
     Item("rock", "Rock", 0),
@@ -23,6 +24,15 @@ const vector<Item> item_patterns =
 
 extern vector<Craft_item> craft_items;
 extern vector<Timer> timers;
+
+struct Active_craft_timer
+{
+  Timer timer;
+  Craft_item recipe;
+  Active_craft_timer(Craft_item _recipe) : recipe(_recipe), timer(_recipe.get_craft_time(), _recipe.get_result().get_name()) {}  
+};
+
+extern vector<Active_craft_timer> craft_timers;
 
 const string craft_items_buff_type[] = 
 {

@@ -42,6 +42,7 @@ class Game
         void add_tick(int amount);
         void show_time();
         void regenerate_recource();
+        void finish_craft(Craft_item _craft_item);
         
         bool timer_exists(const string name);
         bool can_mine();

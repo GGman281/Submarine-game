@@ -100,7 +100,7 @@ void Game::play()
                     std::cerr << e.what() << '\n';
                 }
             }
-            craft_items[option].craft(player, craft_items[option]);
+            craft_items[option].start_craft(player, craft_items[option]);
         }
         else if(get_choice() == "6")
         {
@@ -145,15 +145,21 @@ void Game::mine()
 }
 void Game::wait(int time_tick)
 {
-    add_tick(time_tick);
-    if(timers.size() == 0)
-    {
-        return;
-    }
-    
+    add_tick(time_tick);    
     for(int i = 0; i < timers.size(); i++)
     {
         timers[i].tick();
+    }
+    for(int i = 0; i < craft_timers.size(); i++)
+    {
+        if(craft_timers[i].timer.get_ticks_left() == 0)
+        {
+            finish_craft(craft_timers[i].recipe);
+            cout << "Item: " << craft_timers[i].recipe.get_result().get_name() << " has been crafted!\n";
+            return;
+        }
+        cout << "Item: " << craft_timers[i].recipe.get_result().get_name() << " is being crafted... " << craft_timers[i].timer.get_ticks_left() << " Ticks left.\n";
+        craft_timers[i].timer.tick();
     }
 }
 void Game::check_vein()
@@ -237,6 +243,10 @@ void Game::regenerate_recource()
 {
     current_recource = recource_patterns[rand() % recource_patterns.size()];
     current_recource.set_player(&player);
+}
+void Game::finish_craft(Craft_item _craft_item)
+{
+    _craft_item.craft(player, _craft_item);
 }
 
 bool Game::timer_exists(const string name)
