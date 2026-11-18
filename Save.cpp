@@ -56,6 +56,17 @@ void Save_manager::save(Game game)
     save_stream << "}";
     
     
+    add_attribute("craft_timers", save_stream);
+    for(int i = 0; i < timers.size(); i++)
+    {
+        add_attribute(craft_timers[i].recipe.get_result().get_name(), save_stream);
+        add_property("amount_of_ticks", to_string(craft_timers[i].timer.get_ticks_left()), save_stream);
+        add_property("result_name", craft_timers[i].recipe.get_result().get_name(), save_stream);
+        save_stream << "}";
+    }
+    save_stream << "}";
+    
+    
     // Player
     // inventory [ inventory{item{id"id",amount"amount"}item{id"id",amount"amount"}item{id"id",amount"amount"}}]
     add_attribute("inventory", save_stream);
