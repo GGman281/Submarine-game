@@ -16,6 +16,7 @@ class Timer
     public:
         void tick();
         void set_time(unsigned int time);
+        void set_ticks(unsigned int _ticks_left);
         void reset();
         int get_ticks_left();
         int get_max_ticks();

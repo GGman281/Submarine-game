@@ -15,6 +15,10 @@ void Timer::set_time(unsigned int time)
 {
     max_ticks = time;
 }
+void Timer::set_ticks(unsigned int _ticks_left)
+{
+    ticks_left = _ticks_left;
+}
 void Timer::reset()
 {
     ticks_left = max_ticks;
