@@ -35,7 +35,7 @@ class Game
         
         // Game engine related
         Game();
-        void load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player);
+        void load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player, vector<Active_craft_timer> active_crafts);
         void set_choice(string choice);
         void choice_error();
         void prompt_choice();

@@ -195,13 +195,14 @@ void Game::tutorial_options(string answer)
 
 // Game engine related
 Game::Game() : current_recource(recource_patterns[0]) {}
-void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player)
+void Game::load_game(int time_ticks, int time_cycles, Recource load_recource, vector<Timer> load_timers, Player load_player, vector<Active_craft_timer> active_crafts)
 {
     tick = time_ticks;
     cycle = time_cycles;
     current_recource = load_recource;
     timers = load_timers;
     player = load_player;
+    craft_timers = active_crafts;
 }
 void Game::set_choice(string choice)
 {

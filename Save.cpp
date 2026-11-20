@@ -55,13 +55,12 @@ void Save_manager::save(Game game)
     }
     save_stream << "}";
     
-    
+    // Craft timers: craft_timers{craft_result_name{amount_of_ticks"amount"}}
     add_attribute("craft_timers", save_stream);
-    for(int i = 0; i < timers.size(); i++)
+    for(int i = 0; i < craft_timers.size(); i++)
     {
         add_attribute(craft_timers[i].recipe.get_result().get_name(), save_stream);
         add_property("amount_of_ticks", to_string(craft_timers[i].timer.get_ticks_left()), save_stream);
-        add_property("result_name", craft_timers[i].recipe.get_result().get_name(), save_stream);
         save_stream << "}";
     }
     save_stream << "}";
@@ -180,6 +179,7 @@ Game Save_manager::load()
     
     vector<Timer> load_timers;
     
+    vector<Active_craft_timer> pending_crafts;
     Player load_player;
     
     while(save_text.length() != 0)
@@ -241,6 +241,36 @@ Game Save_manager::load()
                 save_text.erase(0, 1); // remove timer's }
             }
         }
+        else if(attribute == "craft_timers")
+        {
+            if(craft_items.size() == 0)
+            {
+                Craft_Manager cm;
+                cm.load_crafts();
+            }
+            
+            while(save_text[0] != '}')
+            {
+                cout << "Craft name: " << get_attribute(save_text) << "\n";
+                
+                cout << "Getting " << get_property_name(save_text) << "\n";
+                int time = std::stoi(get_property_name(save_text));
+                
+                
+                for(int i = 0; i < craft_items.size(); i++)
+                {
+                    if(craft_items[i].get_result().get_name() == attribute)
+                    {
+                        Active_craft_timer temp_act(craft_items[i]);
+                        temp_act.timer.set_ticks(time);
+                        pending_crafts.push_back(temp_act);
+                        save_text.erase(0, 1); // erase craft item's } character
+                        break;
+                    }
+                }
+            }
+            save_text.erase(0, 1); // erase craft_timers } character
+        }
         else if(attribute == "inventory")
         {
             while(save_text.length() > 1)
@@ -289,7 +319,7 @@ Game Save_manager::load()
     load_current_recource.set_player(&load_player);
     
     Game loaded_game;
-    loaded_game.load_game(game_tick, game_cycle, load_current_recource, load_timers, load_player);
+    loaded_game.load_game(game_tick, game_cycle, load_current_recource, load_timers, load_player, pending_crafts);
     
     return loaded_game;
 }
