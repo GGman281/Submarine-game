@@ -2,6 +2,7 @@
 #include<iostream>
 #include<cmath>
 #include<string>
+#include<vector>
 
 using std::cout;
 using std::cin;

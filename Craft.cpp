@@ -1,8 +1,6 @@
 #include "Craft.hpp"
 #include "Global.hpp"
 
-
-
 // craft manager
 void Craft_Manager::load_crafts()
 {
